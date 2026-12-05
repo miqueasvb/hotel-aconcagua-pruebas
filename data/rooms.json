@@ -1,0 +1,159 @@
+[
+ {
+  "id": "h1",
+  "titulo": "Habitación matrimonial estándar",
+  "incluye": "Cama algarrobo · TV por cable · Aire acondicionado · Wifi · Baño privado",
+  "capacidad": "1 o 2 personas",
+  "personas": 2,
+  "categoria": "estandar",
+  "portada": "images/1.webp",
+  "fotos": [
+   "images/11-4-.webp",
+   "images/11-24-.webp",
+   "images/11-25-.webp",
+   "images/11-27-.webp",
+   "images/11-37-.webp",
+   "images/11-38-.webp",
+   "images/11-29-.webp",
+   "images/11-31-.webp"
+  ]
+ },
+ {
+  "id": "h2",
+  "titulo": "Habitación matrimonial ejecutiva",
+  "incluye": "Sommier · TV 32 · Caja de seguridad · Split frío/calor · Secador de pelo · Wifi · Baño privado",
+  "capacidad": "1 o 2 personas",
+  "personas": 2,
+  "categoria": "ejecutiva",
+  "portada": "images/2.webp",
+  "fotos": [
+   "images/11-1-.webp",
+   "images/11-5-.webp",
+   "images/11-26-.webp",
+   "images/11-30-.webp",
+   "images/11-32-.webp"
+  ]
+ },
+ {
+  "id": "h3",
+  "titulo": "Habitación doble twin estándar",
+  "incluye": "Cama algarrobo · TV por cable · Aire acondicionado · Wifi · Baño privado",
+  "capacidad": "1 o 2 personas",
+  "personas": 2,
+  "categoria": "estandar",
+  "portada": "images/3.webp",
+  "fotos": [
+   "images/11-41-.webp"
+  ]
+ },
+ {
+  "id": "h4",
+  "titulo": "Habitación doble twin ejecutiva",
+  "incluye": "Sommier · TV 32 · Caja de seguridad · Split frío/calor · Secador de pelo · Wifi · Baño privado",
+  "capacidad": "1 o 2 personas",
+  "personas": 2,
+  "categoria": "ejecutiva",
+  "portada": "images/4.webp",
+  "fotos": []
+ },
+ {
+  "id": "h5",
+  "titulo": "Habitación Suite Junior",
+  "incluye": "Sommier Queen · Smart TV · Frigobar · Secador de pelo · Jacuzzi · Split frío/calor · Caja de seguridad · Wifi · Baño privado",
+  "capacidad": "1 o 2 personas",
+  "personas": 2,
+  "categoria": "suite",
+  "portada": "images/5.webp",
+  "fotos": [
+   "images/11-39-.webp",
+   "images/11-42-.webp",
+   "images/11-33-.webp"
+  ]
+ },
+ {
+  "id": "h6",
+  "titulo": "Habitación Suite Queen",
+  "incluye": "Sommier Queen size · Smart TV · Frigobar · Secador de pelo · Jacuzzi · Split frío/calor · Caja de seguridad · Wifi · Baño privado",
+  "capacidad": "1 o 2 personas",
+  "personas": 2,
+  "categoria": "suite",
+  "portada": "images/6.webp",
+  "fotos": [
+   "images/11-2-.webp",
+   "images/11-6-.webp",
+   "images/11-7-.webp",
+   "images/11-34-.webp"
+  ]
+ },
+ {
+  "id": "h7",
+  "titulo": "Habitación Suite King",
+  "incluye": "Sommier King size · Smart TV · Frigobar · Secador de pelo · Bañera · Split frío/calor · Caja de seguridad · Wifi · Baño privado",
+  "capacidad": "1 o 2 personas",
+  "personas": 2,
+  "categoria": "suite",
+  "portada": "images/7.webp",
+  "fotos": [
+   "images/11-35-.webp"
+  ]
+ },
+ {
+  "id": "h8",
+  "titulo": "Habitación triple estándar",
+  "incluye": "Camas de algarrobo, una matrimonial y una single · TV por cable · Aire acondicionado · Wifi · Baño privado",
+  "capacidad": "1 a 3 personas",
+  "personas": 3,
+  "categoria": "estandar",
+  "portada": "images/8.webp",
+  "fotos": []
+ },
+ {
+  "id": "h9",
+  "titulo": "Habitación triple ejecutiva",
+  "incluye": "Cama matrimonial y single sommier · TV 32 · Caja de seguridad · Split frío/calor · Secador de pelo · Wifi · Baño privado",
+  "capacidad": "1 a 3 personas",
+  "personas": 3,
+  "categoria": "ejecutiva",
+  "portada": "images/9.webp",
+  "fotos": [
+   "images/11-36-.webp"
+  ]
+ },
+ {
+  "id": "h10",
+  "titulo": "Habitación cuádruple estándar",
+  "incluye": "1 cama algarrobo de dos plazas y 1 bicama · TV por cable · Aire acondicionado · Wifi · Baño privado",
+  "capacidad": "3 o 4 personas",
+  "personas": 4,
+  "categoria": "estandar",
+  "portada": "images/whatsapp-image-2026-07-21-at-18.50.48.jpeg",
+  "fotos": [
+   "images/whatsapp-image-2026-10-14-at-09.44.00-2-.jpeg",
+   "images/whatsapp-image-2026-07-22-at-08.58.24.jpeg"
+  ]
+ },
+ {
+  "id": "h11",
+  "titulo": "Habitación cuádruple ejecutiva",
+  "incluye": "1 sommier de dos plazas y 2 sommier de plaza y media · TV 32 · Caja de seguridad · Split frío/calor · Secador de pelo · Wifi · Baño privado",
+  "capacidad": "3 o 4 personas",
+  "personas": 4,
+  "categoria": "ejecutiva",
+  "portada": "images/11.webp",
+  "fotos": [
+   "images/11-40-.webp"
+  ]
+ },
+ {
+  "id": "h12",
+  "titulo": "Habitación quíntuple o séxtuple",
+  "incluye": "1 cama algarrobo de dos plazas y 2 bicamas · TV por cable · Aire acondicionado · Wifi · Baño privado",
+  "capacidad": "5 o 6 personas",
+  "personas": 6,
+  "categoria": "estandar",
+  "portada": "images/whatsapp-image-2026-10-12-at-14.25.10-1-.jpeg",
+  "fotos": [
+   "images/whatsapp-image-2026-10-12-at-14.25.10-2-.jpeg"
+  ]
+ }
+]

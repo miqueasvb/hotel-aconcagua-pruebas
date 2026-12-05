@@ -1,0 +1,208 @@
+[
+ {
+  "nombre": "Habitaciones",
+  "fotos": [
+   {
+    "src": "images/11-1-.webp",
+    "titulo": "Habitación matrimonial ejecutiva"
+   },
+   {
+    "src": "images/4.webp",
+    "titulo": "Habitación twin ejecutiva"
+   },
+   {
+    "src": "images/whatsapp-image-2026-10-14-at-09.44.00-2-.jpeg",
+    "titulo": "Habitación cuádruple estándar"
+   },
+   {
+    "src": "images/whatsapp-image-2026-07-22-at-08.58.24.jpeg",
+    "titulo": "cuádruple estándar con bicama."
+   },
+   {
+    "src": "images/11-4-.webp",
+    "titulo": "Habitación matrimonial estándar"
+   },
+   {
+    "src": "images/11-5-.webp",
+    "titulo": "Habitación matrimonial ejecutiva"
+   },
+   {
+    "src": "images/whatsapp-image-2026-10-12-at-14.25.10-2-.jpeg",
+    "titulo": "Habitación quíntuple o séxtuplo"
+   },
+   {
+    "src": "images/11-24-.webp",
+    "titulo": "Habitación matrimonial estándar"
+   },
+   {
+    "src": "images/11-25-.webp",
+    "titulo": "Habitación matrimonial estándar"
+   },
+   {
+    "src": "images/11-26-.webp",
+    "titulo": "Habitación matrimonial ejecutiva"
+   },
+   {
+    "src": "images/11-27-.webp",
+    "titulo": "Habitación matrimonial estándar"
+   },
+   {
+    "src": "images/11-28-.webp",
+    "titulo": "Habitación single"
+   },
+   {
+    "src": "images/11-36-.webp",
+    "titulo": "Habitación triple ejecutiva"
+   },
+   {
+    "src": "images/11-37-.webp",
+    "titulo": "Habitación matrimonial estándar"
+   },
+   {
+    "src": "images/11-38-.webp",
+    "titulo": "Habitación matrimonial estándar"
+   },
+   {
+    "src": "images/11-40-.webp",
+    "titulo": "Habitación cuádruple ejecutiva"
+   },
+   {
+    "src": "images/11-41-.webp",
+    "titulo": "Habitación doble twin estándar"
+   }
+  ]
+ },
+ {
+  "nombre": "Suites",
+  "fotos": [
+   {
+    "src": "images/11-2-.webp",
+    "titulo": "Habitación Suite Queen"
+   },
+   {
+    "src": "images/11-6-.webp",
+    "titulo": "Suite Queen"
+   },
+   {
+    "src": "images/11-7-.webp",
+    "titulo": "Suite Queen"
+   },
+   {
+    "src": "images/11-39-.webp",
+    "titulo": "Habitación suite Junior"
+   },
+   {
+    "src": "images/11-42-.webp",
+    "titulo": "Habitación suite Junior"
+   }
+  ]
+ },
+ {
+  "nombre": "Baños",
+  "fotos": [
+   {
+    "src": "images/11-29-.webp",
+    "titulo": "Baño habitación estándar"
+   },
+   {
+    "src": "images/11-30-.webp",
+    "titulo": "Baño habitación ejecutiva"
+   },
+   {
+    "src": "images/11-31-.webp",
+    "titulo": "Baño habitación estándar"
+   },
+   {
+    "src": "images/11-32-.webp",
+    "titulo": "Baño habitación ejecutiva"
+   },
+   {
+    "src": "images/11-33-.webp",
+    "titulo": "Baño suite Junior"
+   },
+   {
+    "src": "images/11-34-.webp",
+    "titulo": "Baño suite Queen"
+   },
+   {
+    "src": "images/11-35-.webp",
+    "titulo": "Baño suite King con bañera"
+   }
+  ]
+ },
+ {
+  "nombre": "Piscina y patio",
+  "fotos": [
+   {
+    "src": "images/11-9-.webp",
+    "titulo": "Zona piscina"
+   },
+   {
+    "src": "images/11-10-.webp",
+    "titulo": "Zona piscina"
+   },
+   {
+    "src": "images/11-11-.webp",
+    "titulo": "Zona piscina"
+   },
+   {
+    "src": "images/11-23-.webp",
+    "titulo": "Patio interno"
+   }
+  ]
+ },
+ {
+  "nombre": "Desayuno",
+  "fotos": [
+   {
+    "src": "images/11-14-.webp",
+    "titulo": "Zona desayunador"
+   },
+   {
+    "src": "images/11-15-.webp",
+    "titulo": "Zona desayunador"
+   },
+   {
+    "src": "images/11-16-.webp",
+    "titulo": "Desayuno"
+   },
+   {
+    "src": "images/11-17-.webp",
+    "titulo": "Desayuno"
+   },
+   {
+    "src": "images/11-18-.webp",
+    "titulo": "Desayuno"
+   }
+  ]
+ },
+ {
+  "nombre": "Espacios del hotel",
+  "fotos": [
+   {
+    "src": "images/11-12-.webp",
+    "titulo": "Cochera"
+   },
+   {
+    "src": "images/11-13-.webp",
+    "titulo": "Cochera"
+   },
+   {
+    "src": "images/11-19-.webp",
+    "titulo": "Pasillo"
+   },
+   {
+    "src": "images/11-20-.webp",
+    "titulo": "Pasillo"
+   },
+   {
+    "src": "images/11-21-.webp",
+    "titulo": "Pasillo"
+   },
+   {
+    "src": "images/11-22-.webp",
+    "titulo": "Elevador"
+   }
+  ]
+ }
+]
