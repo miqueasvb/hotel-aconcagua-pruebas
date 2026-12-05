@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel | Hotel Aconcagua</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap">
+<style>
+:root{--ink:#1c2733;--mute:#5d6b7a;--line:#d9dfe5;--bg:#eef1f3;--card:#fff;--acc:#1f6f8b;--acc-d:#175568;--bad:#b3261e;--ok:#1d7a46}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:6px;font-weight:500}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc-d)}
+.btn.bad{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+label{display:block;font-weight:500;margin:0 0 4px}
+.campo{margin-bottom:16px}
+.campo small{display:block;color:var(--mute);margin-top:4px}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff}
+textarea{resize:vertical;min-height:130px}
+
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login form{background:var(--card);padding:36px 32px;border-radius:10px;width:100%;max-width:360px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#login h1{font-size:26px;margin-bottom:4px}
+#login p{color:var(--mute);margin:0 0 24px}
+.error{color:var(--bad);min-height:22px;margin:0 0 8px}
+
+#panel{display:none}
+.barra{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:14px 20px;flex-wrap:wrap}
+.barra h1{font-size:20px;flex:1;min-width:160px}
+.barra .estado{font-size:13px;opacity:.8}
+.barra .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.barra .btn.pri{background:var(--acc);border-color:var(--acc)}
+main{max-width:920px;margin:0 auto;padding:24px 16px 80px}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.cab h2{font-size:24px}
+.aviso{background:#fff7e0;border:1px solid #ecd58a;padding:12px 14px;border-radius:6px;margin-bottom:16px;display:none}
+.fila{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.fila img{width:96px;height:68px;object-fit:cover;border-radius:5px;background:#dde3e8;flex:none}
+.fila .info{flex:1;min-width:0}
+.fila .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fila .info span{color:var(--mute);font-size:13px}
+.fila .acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fila .acc .btn{padding:6px 10px;font-size:14px}
+.vacio{text-align:center;color:var(--mute);padding:40px 0}
+
+dialog{border:0;border-radius:10px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,28,36,.6)}
+.dlg-cab{padding:18px 22px;border-bottom:1px solid var(--line)}
+.dlg-cab h2{font-size:22px}
+.dlg-cuerpo{padding:20px 22px;overflow:auto;max-height:calc(100dvh - 160px)}
+.dlg-pie{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.portada{display:flex;gap:14px;align-items:center}
+.portada img{width:140px;height:96px;object-fit:cover;border-radius:6px;background:#dde3e8}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:10px}
+.galeria div{position:relative}
+.galeria img{width:100%;height:68px;object-fit:cover;border-radius:5px;display:block}
+.galeria button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;line-height:1}
+ .galeria .es-p img{outline:2px solid var(--acc);outline-offset:1px}
+.galeria .etq{position:absolute;left:4px;bottom:22px;background:var(--acc);color:#fff;font-size:11px;padding:1px 7px;border-radius:9px}
+.galeria button.star{left:3px;right:auto;background:#fff;color:#888;border:1px solid var(--line)}
+.galeria .peso{font-size:11px;color:var(--mute);text-align:center;margin-top:2px;min-height:15px}
+.tag{display:inline-block;background:#f6dcd9;color:var(--bad);font-size:12px;padding:0 8px;border-radius:9px;margin-left:8px;font-weight:500}
+.fila.oculta img{opacity:.4}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:16px}
+.tarjeta{display:flex;flex-direction:column;text-align:left;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .15s,transform .15s}
+.tarjeta:hover{border-color:var(--acc);transform:translateY(-2px)}
+.tarjeta .tj-img{width:100%;height:170px;object-fit:cover;background:#dde3e8;display:block}
+.tarjeta .tj-txt{padding:14px 18px 18px}
+.tarjeta h3{margin:0 0 2px;font-family:'Playfair Display',Georgia,serif;font-size:22px}
+.tarjeta p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.tarjeta .ir{color:var(--acc);font-weight:600;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip span{opacity:.65;margin-left:6px;font-size:13px}
+.g-panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.g-top{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:6px}
+.g-top .campo{flex:1;min-width:200px;margin:0}
+.g-top .btn{padding:10px 12px}
+.nota{color:var(--mute);font-size:14px;margin:6px 0 0}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}
+.gt{border:1px solid var(--line);border-radius:8px;padding:6px;background:#fafbfc}
+.gt.mos{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.gt img{width:100%;height:100px;object-fit:cover;border-radius:5px;display:block}
+.gt input{width:100%;margin:6px 0 4px;padding:6px 8px;font-size:13px;border:1px solid var(--line);border-radius:5px}
+.gt .pw{font-size:11px;color:var(--mute);min-height:15px}
+.gt .bt{display:flex;gap:4px;margin-top:4px}
+.gt .bt button{flex:1;padding:4px 0;border:1px solid var(--line);background:#fff;border-radius:5px}
+.gt .bt button:disabled{opacity:.3;cursor:default}
+.gt .bt .x{color:var(--bad)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:6px;z-index:20;display:none}
+.toast.mal{background:var(--bad)}
+@media(max-width:560px){.fila{flex-wrap:wrap}.fila .acc{width:100%;justify-content:flex-start}.dos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.toast{animation:sube .2s}}
+@keyframes sube{from{opacity:0;transform:translate(-50%,8px)}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form id="f-login">
+    <h1>Hotel Aconcagua</h1>
+    <p>Ingresá para editar las habitaciones.</p>
+    <div class="campo"><label for="u">Usuario</label><input type="text" id="u" autocomplete="username" required></div>
+    <div class="campo"><label for="p">Contraseña</label><input type="password" id="p" autocomplete="current-password" required></div>
+    <p class="error" id="login-error" role="alert"></p>
+    <button class="btn pri" style="width:100%" id="login-btn">Ingresar</button>
+  </form>
+</section>
+
+<div id="panel">
+  <div class="barra">
+    <h1 id="titulo-barra">Panel del hotel</h1>
+    <span class="estado" id="estado"></span>
+    <button class="btn" id="volver" hidden>← Inicio</button>
+    <a class="btn" href="/#rooms" target="_blank" rel="noopener">Ver sitio</a>
+    <button class="btn" id="salir">Salir</button>
+    <button class="btn pri" id="guardar" disabled>Guardar cambios</button>
+  </div>
+  <main id="v-inicio">
+    <h2 style="font-size:26px">¿Qué querés editar?</h2>
+    <div class="tarjetas">
+      <button class="tarjeta" data-ir="rooms"><img class="tj-img" id="tj-rooms-img" alt=""><div class="tj-txt"><h3>Habitaciones</h3><p id="tj-rooms-n"></p><span class="ir">Editar habitaciones</span></div></button>
+      <button class="tarjeta" data-ir="gal"><img class="tj-img" id="tj-gal-img" alt=""><div class="tj-txt"><h3>Galería de fotos</h3><p id="tj-gal-n"></p><span class="ir">Editar galería</span></div></button>
+    </div>
+    <div class="aviso" id="aviso-opt" style="display:none;margin-top:20px">
+      <b>Hay fotos sin optimizar.</b> Se pueden comprimir para que el sitio cargue más rápido.
+      <div style="margin-top:10px"><button class="btn pri" id="migrar">Optimizar fotos del sitio</button></div>
+    </div>
+  </main>
+
+  <main id="v-gal" hidden>
+    <div class="cab"><h2>Galería de fotos</h2><button class="btn pri" id="g-nueva">Nueva categoría</button></div>
+    <div class="chips" id="g-chips"></div>
+    <p class="vacio" id="g-vacio" hidden>Todavía no hay categorías. Creá la primera.</p>
+    <div class="g-panel" id="g-cat" hidden>
+      <div class="g-top">
+        <div class="campo"><label for="g-nombre">Nombre de la categoría</label><input type="text" id="g-nombre" maxlength="40"></div>
+        <button class="btn" id="g-izq" aria-label="Mover categoría a la izquierda">←</button>
+        <button class="btn" id="g-der" aria-label="Mover categoría a la derecha">→</button>
+        <button class="btn bad" id="g-del">Eliminar categoría</button>
+      </div>
+      <p class="nota">Las fotos con borde azul son las primeras 5: forman el mosaico del sitio. Las demás se ven al tocar “Ver todas”.</p>
+      <div class="g-grid" id="g-grid"></div>
+      <input type="file" id="g-in" accept="image/*" multiple hidden>
+      <button class="btn" id="g-add">Agregar fotos</button>
+      <span class="error" id="g-msg" style="margin-left:10px" role="alert"></span>
+    </div>
+  </main>
+
+  <main id="v-rooms" hidden>
+    <div class="aviso" id="aviso">Estas son las habitaciones actuales de tu sitio. Cuando hagas cambios, tocá <b>Guardar cambios</b> para publicarlos.</div>
+    <div class="cab">
+      <h2 id="cuenta"></h2>
+      <button class="btn pri" id="nueva">Agregar habitación</button>
+    </div>
+    <div id="lista"></div>
+  </main>
+</div>
+
+<dialog id="editor">
+  <div class="dlg-cab"><h2 id="ed-titulo"></h2></div>
+  <div class="dlg-cuerpo">
+    <div class="campo"><label for="e-titulo">Título</label><input type="text" id="e-titulo" maxlength="120"></div>
+    <div class="campo"><label for="e-incluye">Descripción</label>
+      <textarea id="e-incluye"></textarea>
+      <small>Escribí un ítem por línea (por ejemplo: Aire acondicionado). En el sitio se muestran separados por puntos.</small></div>
+    <div class="dos">
+      <div class="campo"><label for="e-cap">Texto de capacidad</label><input type="text" id="e-cap" maxlength="60" placeholder="1 o 2 personas"></div>
+      <div class="campo"><label for="e-pers">Máximo de personas</label><input type="number" id="e-pers" min="1" max="20"><small>Se usa para los filtros.</small></div>
+    </div>
+    <div class="campo"><label for="e-cat">Categoría</label>
+      <select id="e-cat"><option value="estandar">Estándar</option><option value="ejecutiva">Ejecutiva</option><option value="suite">Suite</option></select></div>
+    <div class="campo"><label>Fotos</label>
+      <small style="margin:0 0 8px">La primera es la portada de la tarjeta. Tocá la ★ de otra foto para hacerla portada.</small>
+      <div class="galeria" id="e-galeria"></div>
+      <input type="file" id="e-fotos-in" accept="image/*" multiple hidden>
+      <button type="button" class="btn" id="e-fotos-btn">Agregar fotos</button></div>
+    <p class="error" id="ed-error" role="alert"></p>
+  </div>
+  <div class="dlg-pie">
+    <button class="btn" id="ed-cancelar">Cancelar</button>
+    <button class="btn pri" id="ed-ok">Aceptar</button>
+  </div>
+</dialog>
+
+<dialog id="viejos">
+  <div class="dlg-cab"><h2>Fotos optimizadas</h2></div>
+  <div class="dlg-cuerpo">
+    <p id="viejos-res"></p>
+    <p>Estas fotos ya no se usan en las habitaciones. Cuando hayas guardado, podés borrarlas de la carpeta del repositorio (después de revisar que no estén en otra parte del sitio):</p>
+    <textarea id="viejos-lista" readonly style="min-height:150px;font-size:13px"></textarea>
+  </div>
+  <div class="dlg-pie"><button class="btn pri" id="viejos-ok">Entendido</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let token = sessionStorage.getItem('tk'), rooms = [], gal = [], edit = null, editIdx = -1, subiendo = 0, vista = 'inicio';
+const pend = {}, previews = {}; let bases = { rooms: null, gallery: null };
+const dirty = { rooms: false, gal: false }, hayCambios = () => dirty.rooms || dirty.gal;
+const mi = (u) => previews[u] || mini(u); // vista previa local si la foto todavía no se publicó
+const mini = (u) => /^\/uploads\//.test(u || '') ? u.replace(/(\.\w+)$/, '-m$1') : (u || '');
+
+async function api(ruta, opt = {}) {
+  const r = await fetch('/api/' + ruta, { ...opt, headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) } });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && ruta !== 'login') { salir(); throw new Error(d.error || 'Sesión vencida.'); }
+  if (!r.ok) throw new Error(d.error || 'Ocurrió un error. Probá de nuevo.');
+  return d;
+}
+function aviso(t, mal) {
+  const e = $('#toast'); e.textContent = t; e.className = 'toast' + (mal ? ' mal' : ''); e.style.display = 'block';
+  clearTimeout(aviso.t); aviso.t = setTimeout(() => e.style.display = 'none', 3500);
+}
+function marcar(v, sec = vista === 'gal' ? 'gal' : 'rooms') {
+  dirty[sec] = v; const h = hayCambios();
+  $('#estado').textContent = h ? 'Hay cambios sin guardar' : ''; $('#guardar').disabled = !h;
+}
+
+/* ---- login ---- */
+$('#f-login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const b = $('#login-btn'); b.disabled = true; $('#login-error').textContent = '';
+  try {
+    const d = await api('login', { method: 'POST', body: JSON.stringify({ user: $('#u').value, pass: $('#p').value }) });
+    token = d.token; sessionStorage.setItem('tk', token); $('#p').value = '';
+    await entrar();
+  } catch (err) { $('#login-error').textContent = err.message; }
+  b.disabled = false;
+});
+function salir() {
+  token = null; sessionStorage.removeItem('tk');
+  $('#panel').style.display = 'none'; $('#login').style.display = 'grid';
+}
+$('#salir').onclick = () => { if (!hayCambios() || confirm('Tenés cambios sin guardar. ¿Salir igual?')) salir(); };
+
+async function entrar() {
+  const d = await api('content');
+  rooms = d.rooms || []; gal = d.gallery || []; bases = d.bases;
+  $('#aviso').style.display = 'none';
+  $('#login').style.display = 'none'; $('#panel').style.display = 'block';
+  dirty.rooms = dirty.gal = false; marcar(false, 'rooms'); pintar(); ir(hashVista());
+}
+
+/* ---- vistas: inicio (tarjetas), habitaciones, galería ---- */
+const hashVista = () => ['rooms', 'gal'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'inicio';
+function ir(v) {
+  vista = v;
+  ['inicio', 'rooms', 'gal'].forEach((x) => { $('#v-' + x).hidden = x !== v; });
+  $('#volver').hidden = v === 'inicio';
+  $('#titulo-barra').textContent = { inicio: 'Panel del hotel', rooms: 'Habitaciones', gal: 'Galería de fotos' }[v];
+  if (v === 'inicio') pintarInicio();
+  if (v === 'gal') pintarGal();
+  scrollTo(0, 0);
+}
+function go(v) { if (v === 'inicio') history.pushState(null, '', location.pathname); else location.hash = v; ir(v); }
+$('#volver').onclick = () => go('inicio');
+document.querySelectorAll('[data-ir]').forEach((b) => { b.onclick = () => go(b.dataset.ir); });
+addEventListener('hashchange', () => token && ir(hashVista()));
+addEventListener('popstate', () => token && ir(hashVista()));
+
+const urlsViejas = () => [...rooms.flatMap((r) => [r.portada, ...r.fotos]), ...gal.flatMap((c) => c.fotos.map((f) => f.src))].filter((u) => u && !u.startsWith('/uploads/'));
+function pintarInicio() {
+  const nf = gal.reduce((t, c) => t + c.fotos.length, 0), ocultas = rooms.filter((r) => r.oculta).length;
+  $('#tj-rooms-n').textContent = rooms.length + (rooms.length === 1 ? ' habitación' : ' habitaciones') + (ocultas ? ' (' + ocultas + ' oculta' + (ocultas > 1 ? 's' : '') + ')' : '');
+  $('#tj-gal-n').textContent = gal.length + (gal.length === 1 ? ' categoría' : ' categorías') + ' · ' + nf + ' fotos';
+  const set = (id, u) => { const i = $(id); i.src = mi(u); i.style.visibility = u ? 'visible' : 'hidden'; };
+  set('#tj-rooms-img', rooms[0]?.portada); set('#tj-gal-img', gal[0]?.fotos[0]?.src);
+  $('#aviso-opt').style.display = urlsViejas().length ? 'block' : 'none';
+}
+
+/* ---- lista ---- */
+function pintar() {
+  $('#cuenta').textContent = rooms.length + (rooms.length === 1 ? ' habitación' : ' habitaciones');
+  const l = $('#lista'); l.innerHTML = '';
+  if (!rooms.length) { l.innerHTML = '<p class="vacio">Todavía no hay habitaciones. Agregá la primera.</p>'; return; }
+  rooms.forEach((r, i) => {
+    const f = document.createElement('div'); f.className = 'fila';
+    const img = document.createElement('img'); img.src = mi(r.portada); img.alt = ''; img.onerror = () => { img.onerror = null; img.src = r.portada; };
+    const info = document.createElement('div'); info.className = 'info';
+    const b = document.createElement('b'); b.textContent = r.titulo || '(sin título)';
+    const s = document.createElement('span'); s.textContent = r.capacidad + ' · ' + (r.fotos.length + 1) + ' fotos';
+    if (r.oculta) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = 'Oculta'; b.append(t); }
+    f.classList.toggle('oculta', !!r.oculta);
+    info.append(b, s);
+    const acc = document.createElement('div'); acc.className = 'acc';
+    const btn = (t, fn, c, lab) => { const x = document.createElement('button'); x.className = 'btn ' + (c || ''); x.textContent = t; if (lab) x.setAttribute('aria-label', lab); x.onclick = fn; return x; };
+    const sube = btn('↑', () => mover(i, -1), '', 'Subir'), baja = btn('↓', () => mover(i, 1), '', 'Bajar');
+    sube.disabled = i === 0; baja.disabled = i === rooms.length - 1;
+    acc.append(sube, baja, btn('Editar', () => abrir(i)), btn(r.oculta ? 'Mostrar' : 'Ocultar', () => { r.oculta = !r.oculta; marcar(true); pintar(); }), btn('Duplicar', () => dup(i)), btn('Eliminar', () => borrar(i), 'bad'));
+    f.append(img, info, acc); l.append(f);
+  });
+}
+function dup(i) {
+  const c = JSON.parse(JSON.stringify(rooms[i])); c.id = 'h' + Date.now(); c.titulo += ' (copia)'; c.oculta = true;
+  rooms.splice(i + 1, 0, c); marcar(true); pintar(); aviso('Copia creada y oculta. Editala y mostrala cuando esté lista.');
+}
+function mover(i, d) { const j = i + d; [rooms[i], rooms[j]] = [rooms[j], rooms[i]]; marcar(true); pintar(); }
+function borrar(i) {
+  if (!confirm('¿Eliminar "' + rooms[i].titulo + '"? Se quita del sitio cuando guardes los cambios (si te equivocás, se recupera desde el historial de GitHub).')) return;
+  rooms.splice(i, 1); marcar(true); pintar();
+}
+
+/* ---- editor ---- */
+$('#nueva').onclick = () => abrir(-1);
+function abrir(i) {
+  editIdx = i;
+  edit = i < 0 ? { id: 'h' + Date.now(), titulo: '', incluye: '', capacidad: '1 o 2 personas', personas: 2, categoria: 'estandar', portada: '', fotos: [] }
+               : JSON.parse(JSON.stringify(rooms[i]));
+  edit.fotos = [edit.portada, ...edit.fotos].filter(Boolean);
+  $('#ed-titulo').textContent = i < 0 ? 'Nueva habitación' : 'Editar habitación';
+  $('#e-titulo').value = edit.titulo;
+  $('#e-incluye').value = edit.incluye.split(' · ').join('\n');
+  $('#e-cap').value = edit.capacidad; $('#e-pers').value = edit.personas; $('#e-cat').value = edit.categoria;
+  $('#ed-error').textContent = ''; pintarFotos(); $('#editor').showModal();
+}
+const pesos = {};
+function pintarFotos() {
+  const g = $('#e-galeria'); g.innerHTML = '';
+  edit.fotos.forEach((u, n) => {
+    const d = document.createElement('div'), im = document.createElement('img'), x = document.createElement('button'), pe = document.createElement('div');
+    d.className = n === 0 ? 'es-p' : '';
+    im.src = mi(u); im.alt = ''; im.onerror = () => { im.onerror = null; im.src = u; }; pe.className = 'peso'; pe.textContent = pesos[u] || '';
+    x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Quitar foto');
+    x.onclick = () => { const u = edit.fotos.splice(n, 1)[0]; if (sesion.delete(u)) descartar(u); pintarFotos(); };
+    d.append(im, x);
+    if (n === 0) { const t = document.createElement('span'); t.className = 'etq'; t.textContent = 'Portada'; d.append(t); }
+    else { const st = document.createElement('button'); st.type = 'button'; st.className = 'star'; st.textContent = '★'; st.title = 'Hacer portada'; st.setAttribute('aria-label', 'Hacer portada');
+      st.onclick = () => { edit.fotos.unshift(edit.fotos.splice(n, 1)[0]); pintarFotos(); }; d.append(st); }
+    d.append(pe); g.append(d);
+  });
+}
+const kb = (b) => b < 1048576 ? Math.round(b / 1024) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+const sesion = new Set(); // fotos subidas en el editor abierto (si se cancela, se borran)
+async function comprimir(file, max, q) {
+  const bmp = await createImageBitmap(file), k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(bmp, 0, 0, c.width, c.height);
+  let d = c.toDataURL('image/webp', q);
+  if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/jpeg', q + .05);
+  return d;
+}
+async function subirBlob(f) {
+  const data = await comprimir(f, 1600, .8), thumb = await comprimir(f, 640, .75);
+  const r = await api('photo', { method: 'POST', body: JSON.stringify({ data, thumb }) });
+  pend[r.url] = { path: r.path, sha: r.sha, thumbPath: r.thumbPath, thumbSha: r.thumbSha }; previews[r.url] = data;
+  const bytes = Math.round(data.length * .75); pesos[r.url] = kb(f.size) + ' → ' + kb(bytes);
+  return { url: r.url, bytes };
+}
+async function subir(files) {
+  const urls = [];
+  for (const [n, f] of files.entries()) {
+    $('#ed-error').textContent = 'Optimizando y subiendo foto ' + (n + 1) + ' de ' + files.length + '…';
+    try { const r = await subirBlob(f); sesion.add(r.url); urls.push(r.url); }
+    catch (err) { $('#ed-error').textContent = 'No se pudo subir ' + f.name + ': ' + err.message; }
+  }
+  return urls;
+}
+const descartar = (u) => { delete pend[u]; };
+$('#editor').addEventListener('close', () => { sesion.forEach(descartar); sesion.clear(); });
+
+$('#migrar').onclick = async () => {
+  const btn = $('#migrar'); btn.disabled = true;
+  const urls = [...new Set(urlsViejas())];
+  const mapa = {}; let antes = 0, despues = 0, n = 0;
+  for (const u of urls) {
+    btn.textContent = 'Optimizando ' + (++n) + ' de ' + urls.length + '…';
+    try {
+      const blob = await (await fetch(u)).blob(), r = await subirBlob(blob);
+      mapa[u] = r.url; antes += blob.size; despues += r.bytes;
+    } catch (err) { console.warn('No se pudo optimizar', u, err); }
+  }
+  const ok = Object.keys(mapa);
+  rooms.forEach((r) => { r.portada = mapa[r.portada] || r.portada; r.fotos = r.fotos.map((f) => mapa[f] || f); });
+  gal.forEach((c) => c.fotos.forEach((f) => { f.src = mapa[f.src] || f.src; }));
+  btn.disabled = false; btn.textContent = 'Optimizar fotos del sitio';
+  pintarInicio(); pintar();
+  if (!ok.length) return aviso('No se pudo optimizar ninguna foto.', true);
+  marcar(true, 'rooms'); marcar(true, 'gal');
+  $('#viejos-res').textContent = ok.length + ' fotos optimizadas: de ' + kb(antes) + ' a ' + kb(despues) + '. Tocá Guardar cambios para publicarlas.';
+  $('#viejos-lista').value = ok.join('\n'); $('#viejos').showModal();
+};
+$('#viejos-ok').onclick = () => $('#viejos').close();
+
+async function conEspera(fn) {
+  subiendo++; $('#ed-ok').disabled = true; $('#ed-error').textContent = 'Subiendo fotos…';
+  await fn();
+  if (--subiendo === 0) { $('#ed-ok').disabled = false; if ($('#ed-error').textContent.startsWith('Subiendo')) $('#ed-error').textContent = ''; }
+}
+$('#e-fotos-btn').onclick = () => $('#e-fotos-in').click();
+$('#e-fotos-in').onchange = (e) => conEspera(async () => { edit.fotos.push(...await subir([...e.target.files])); e.target.value = ''; pintarFotos(); });
+
+$('#ed-cancelar').onclick = () => $('#editor').close();
+$('#ed-ok').onclick = () => {
+  const t = $('#e-titulo').value.trim();
+  if (!t) return $('#ed-error').textContent = 'Escribí un título.';
+  if (!edit.fotos.length) return $('#ed-error').textContent = 'Subí al menos una foto.';
+  edit.titulo = t; edit.portada = edit.fotos[0]; edit.fotos = edit.fotos.slice(1);
+  edit.incluye = $('#e-incluye').value.split('\n').map((s) => s.trim()).filter(Boolean).join(' · ');
+  edit.capacidad = $('#e-cap').value.trim() || '1 o 2 personas';
+  edit.personas = parseInt($('#e-pers').value) || 2; edit.categoria = $('#e-cat').value;
+  if (editIdx < 0) rooms.push(edit); else rooms[editIdx] = edit;
+  sesion.clear(); $('#editor').close(); marcar(true); pintar();
+};
+
+/* ---- galería ---- */
+let gi = 0; const nuevasG = new Set();
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+function pintarChips() {
+  const ch = $('#g-chips'); ch.innerHTML = '';
+  gal.forEach((c, i) => {
+    const b = el('button', 'chip' + (i === gi ? ' on' : ''), c.nombre || '(sin nombre)'); b.append(el('span', '', c.fotos.length));
+    b.onclick = () => { gi = i; pintarGal(); }; ch.append(b);
+  });
+}
+function pintarGal() {
+  gi = Math.max(0, Math.min(gi, gal.length - 1)); pintarChips();
+  $('#g-vacio').hidden = gal.length > 0; $('#g-cat').hidden = !gal.length;
+  if (!gal.length) return;
+  const c = gal[gi]; $('#g-nombre').value = c.nombre;
+  $('#g-izq').disabled = gi === 0; $('#g-der').disabled = gi === gal.length - 1;
+  const g = $('#g-grid'); g.innerHTML = '';
+  const mover = (n, m) => { c.fotos.splice(m, 0, c.fotos.splice(n, 1)[0]); marcar(true, 'gal'); pintarGal(); };
+  c.fotos.forEach((f, n) => {
+    const d = el('div', 'gt' + (n < 5 ? ' mos' : '')), im = el('img'), t = el('input');
+    im.src = mi(f.src); im.alt = ''; im.onerror = () => { im.onerror = null; im.src = f.src; };
+    t.type = 'text'; t.value = f.titulo; t.maxLength = 120; t.placeholder = 'Descripción de la foto'; t.setAttribute('aria-label', 'Descripción de la foto');
+    t.oninput = () => { f.titulo = t.value; marcar(true, 'gal'); };
+    const bt = el('div', 'bt'), b = (x, lab, fn, dis, cl) => { const e = el('button', cl || '', x); e.type = 'button'; e.title = lab; e.setAttribute('aria-label', lab); e.disabled = !!dis; e.onclick = fn; return e; };
+    bt.append(b('★', 'Mover al inicio', () => mover(n, 0), n === 0), b('←', 'Mover antes', () => mover(n, n - 1), n === 0), b('→', 'Mover después', () => mover(n, n + 1), n === c.fotos.length - 1),
+      b('×', 'Quitar foto', () => { c.fotos.splice(n, 1); if (nuevasG.delete(f.src)) descartar(f.src); marcar(true, 'gal'); pintarGal(); }, false, 'x'));
+    d.append(im, t, el('div', 'pw', pesos[f.src] || ''), bt); g.append(d);
+  });
+}
+$('#g-nombre').oninput = (e) => { gal[gi].nombre = e.target.value; marcar(true, 'gal'); pintarChips(); };
+$('#g-nueva').onclick = () => { gal.push({ nombre: 'Nueva categoría', fotos: [] }); gi = gal.length - 1; marcar(true, 'gal'); pintarGal(); $('#g-nombre').select(); };
+const moverCat = (d) => { [gal[gi], gal[gi + d]] = [gal[gi + d], gal[gi]]; gi += d; marcar(true, 'gal'); pintarGal(); };
+$('#g-izq').onclick = () => moverCat(-1); $('#g-der').onclick = () => moverCat(1);
+$('#g-del').onclick = () => {
+  const c = gal[gi];
+  if (!confirm('¿Eliminar la categoría "' + c.nombre + '" y sus ' + c.fotos.length + ' fotos? Se quita del sitio cuando guardes los cambios.')) return;
+  c.fotos.forEach((f) => { if (nuevasG.delete(f.src)) descartar(f.src); });
+  gal.splice(gi, 1); marcar(true, 'gal'); pintarGal();
+};
+$('#g-add').onclick = () => $('#g-in').click();
+$('#g-in').onchange = async (e) => {
+  const files = [...e.target.files], c = gal[gi]; e.target.value = ''; if (!files.length) return;
+  $('#g-add').disabled = true; $('#g-msg').textContent = '';
+  for (const [n, f] of files.entries()) {
+    $('#g-msg').textContent = 'Optimizando y subiendo foto ' + (n + 1) + ' de ' + files.length + '…';
+    try { const r = await subirBlob(f); nuevasG.add(r.url); c.fotos.push({ src: r.url, titulo: c.nombre }); marcar(true, 'gal'); }
+    catch (err) { $('#g-msg').textContent = 'No se pudo subir ' + f.name + ': ' + err.message; }
+  }
+  if ($('#g-msg').textContent.startsWith('Optimizando')) $('#g-msg').textContent = '';
+  $('#g-add').disabled = false; pintarGal();
+};
+
+/* ---- guardar ---- */
+$('#guardar').onclick = async () => {
+  const b = $('#guardar'); b.disabled = true; b.textContent = 'Guardando…';
+  try {
+    const body = { bases, fotos: Object.values(pend) }; if (dirty.rooms) body.rooms = rooms; if (dirty.gal) body.gallery = gal;
+    const d = await api('save', { method: 'PUT', body: JSON.stringify(body) });
+    bases = { ...bases, ...d.bases }; Object.keys(pend).forEach((k) => delete pend[k]);
+    dirty.rooms = dirty.gal = false; nuevasG.clear(); $('#aviso').style.display = 'none';
+    aviso('Guardado. El sitio se actualiza en 1 o 2 minutos' + (d.borradas ? (d.borradas === 1 ? ' y se quitó 1 foto que ya no se usa.' : ' y se quitaron ' + d.borradas + ' fotos que ya no se usan.') : '.'));
+  } catch (err) { aviso(err.message, true); }
+  b.textContent = 'Guardar cambios'; marcar(hayCambios(), 'rooms'); if (!hayCambios()) $('#guardar').disabled = true;
+};
+window.addEventListener('beforeunload', (e) => { if (hayCambios()) e.preventDefault(); });
+
+addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's' && $('#panel').style.display === 'block') { e.preventDefault(); $('#guardar').click(); } });
+
+if (token) entrar().catch(() => salir());
+</script>
+</body>
+</html>
