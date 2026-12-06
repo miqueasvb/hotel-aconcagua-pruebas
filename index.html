@@ -87,12 +87,16 @@
     #rooms .room-cuerpo { container-type: inline-size; }
     #rooms .room-acciones { display: grid; grid-template-columns: 1fr; gap: 12px; margin: auto 0 0; padding: 0; }
     @container (min-width: 430px) { #rooms .room-acciones { grid-template-columns: 1fr 1fr; } }
-    #rooms .room-acciones .btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: auto; min-height: 54px; margin: 0; padding: 16px 14px; border-radius: 999px; font: 700 13px/1.1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; overflow: visible; box-shadow: none; transition: none; cursor: pointer; }
-    #rooms .room-acciones .btn-primary { background: transparent; border: 2px solid #111; color: #111; }
-    #rooms .room-acciones .btn-primary:hover { background: #111; color: #fff; }
-    #rooms .room-acciones .btn-outline-primary { background: #111; border: 2px solid #111; color: #fff; }
-    #rooms .room-acciones .btn-outline-primary::after { content: none; }
-    #rooms .room-acciones .btn-outline-primary:hover { background: #f7b733; border-color: #f7b733; color: #111; }
+    #rooms .room-acciones .btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: auto; min-height: 54px; margin: 0; padding: 16px 14px; border-radius: 999px; font: 700 13px/1.1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; overflow: visible; box-shadow: none; transition: transform .2s ease; cursor: pointer; }
+    #rooms .room-acciones .btn-primary,
+    #rooms .room-acciones .btn-outline-primary { background: #111; background-image: none; border: 2px solid #111; color: #fff; }
+    #rooms .room-acciones .btn-primary:hover,
+    #rooms .room-acciones .btn-outline-primary:hover { background: #111; background-image: none; border-color: #111; color: #fff; transform: scale(1.04); }
+    /* sin efectos que se deslicen sobre la tarjeta ni los botones: al pasar el mouse solo hay zoom */
+    #rooms .room-card::before, #rooms .room-card::after,
+    #rooms .room-foto::before, #rooms .room-cuerpo::before, #rooms .room-cuerpo::after,
+    #rooms .room-acciones .btn::before, #rooms .room-acciones .btn::after { content: none; display: none; background: none; }
+    #rooms .room-grid .room-card:hover { transform: none; background: #fff; }
 
     @media (max-width: 991.98px) {
       #rooms .room-grid { gap: 36px 24px; }
