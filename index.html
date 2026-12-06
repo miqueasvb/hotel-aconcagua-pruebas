@@ -88,8 +88,10 @@
     #rooms .room-acciones { display: grid; grid-template-columns: 1fr; gap: 12px; margin: auto 0 0; padding: 0; }
     @container (min-width: 430px) { #rooms .room-acciones { grid-template-columns: 1fr 1fr; } }
     #rooms .room-acciones .btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: auto; min-height: 54px; margin: 0; padding: 16px 14px; border-radius: 999px; font: 700 13px/1.1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; overflow: visible; box-shadow: none; transition: transform .2s ease; cursor: pointer; }
-    #rooms .room-acciones .btn-primary, #rooms .room-acciones .btn-primary:hover, #rooms .room-acciones .btn-primary:focus, #rooms .room-acciones .btn-primary:active,
-    #rooms .room-acciones .btn-outline-primary, #rooms .room-acciones .btn-outline-primary:hover, #rooms .room-acciones .btn-outline-primary:focus, #rooms .room-acciones .btn-outline-primary:active { background: #111 !important; background-color: #111 !important; background-image: none !important; border: 2px solid #111 !important; color: #fff !important; box-shadow: none !important; }
+    /* Consultar tarifas: negro lleno */
+    #rooms .room-acciones .btn-primary, #rooms .room-acciones .btn-primary:hover, #rooms .room-acciones .btn-primary:focus, #rooms .room-acciones .btn-primary:active { background: #111 !important; background-color: #111 !important; background-image: none !important; border: 2px solid #111 !important; color: #fff !important; box-shadow: none !important; }
+    /* Ver detalles: lo contrario, sin relleno, con borde y texto negros */
+    #rooms .room-acciones .btn-outline-primary, #rooms .room-acciones .btn-outline-primary:hover, #rooms .room-acciones .btn-outline-primary:focus, #rooms .room-acciones .btn-outline-primary:active { background: transparent !important; background-color: transparent !important; background-image: none !important; border: 2px solid #111 !important; color: #111 !important; box-shadow: none !important; }
     #rooms .room-acciones .btn:hover { transform: scale(1.04); }
     /* sin efectos que se deslicen sobre la tarjeta ni los botones: al pasar el mouse solo hay zoom */
     #rooms .room-card::before, #rooms .room-card::after,
