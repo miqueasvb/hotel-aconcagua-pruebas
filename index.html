@@ -56,6 +56,9 @@
   <link rel="stylesheet" href="css/style.css?v=3">
   <style>
     /* ===== Habitaciones: fichas de hotel (2 por fila en PC, 1 en celular) ===== */
+    #rooms { background: #faf7f2; }
+    #rooms .rooms-eyebrow { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 14px; color: #b8860b; font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
+    #rooms .rooms-eyebrow::before, #rooms .rooms-eyebrow::after { content: ""; width: 38px; height: 1px; background: #d9b46a; }
     #rooms .room-filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 8px auto 44px; padding: 0; }
     #rooms .room-filtro { appearance: none; -webkit-appearance: none; border: 1px solid #ddd; background: #fff; color: #111; border-radius: 999px; padding: 11px 22px; font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
     #rooms .room-filtro:hover { border-color: #111; }
@@ -73,7 +76,6 @@
     #rooms .room-foto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 48%; background: linear-gradient(to top, rgba(0, 0, 0, .6), rgba(0, 0, 0, 0)); transition: none; pointer-events: none; }
     #rooms .room-cat { position: absolute; z-index: 2; top: 18px; left: 18px; padding: 8px 14px; border-radius: 999px; background: #f7b733; color: #111; font: 700 11px/1 Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
     #rooms .room-cap { position: absolute; z-index: 2; top: auto; right: auto; left: 18px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .94); color: #111; font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
-    #rooms .room-fotos { position: absolute; z-index: 2; top: auto; left: auto; right: 18px; bottom: 16px; display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 8px 13px; border-radius: 999px; background: rgba(17, 17, 17, .72); color: #fff; font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .04em; }
 
     #rooms .room-cuerpo { display: flex; flex-direction: column; flex: 1; margin: 0; padding: 28px 30px 30px; background: #fff; text-align: left; }
     #rooms .room-card h3 { margin: 0 0 20px; min-height: 0; color: #111; font-family: var(--fuente-titulo, 'Playfair Display', Georgia, serif); font-weight: 600; font-size: 27px; line-height: 1.2; letter-spacing: 0; text-align: left; }
@@ -297,6 +299,7 @@
     <div class="container">
       <div class="row justify-content-center text-center rooms-intro">
         <div class="col-md-7">
+          <span class="rooms-eyebrow reveal">Alojamiento</span>
           <h2 class="heading reveal">Habitaciones</h2>
           <p class="reveal">Elegí según cuántos sean. Consultá tarifas y disponibilidad directo por WhatsApp.</p>
         </div>
@@ -1332,16 +1335,6 @@
         var ul = crearChips(items, 4);
         inc.parentNode.insertBefore(ul, inc);
         t.classList.add('con-chips');
-      });
-
-      // aviso "+N" en las tarjetas que tienen más fotos
-      tarjetas.forEach(function (t) {
-        var extra = (t.dataset.fotos || '').split('|').filter(function (r) { return r.trim(); }).length;
-        if (!extra) return;
-        var aviso = document.createElement('span');
-        aviso.className = 'room-fotos';
-        aviso.innerHTML = '<i class="fa fa-camera"></i> +' + extra;
-        t.querySelector('.room-foto').appendChild(aviso);
       });
 
       function linkWhatsapp(nombre) {
