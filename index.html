@@ -79,10 +79,10 @@
     #rooms .room-card h3 { margin: 0 0 20px; min-height: 0; color: #111; font-family: var(--fuente-titulo, 'Playfair Display', Georgia, serif); font-weight: 600; font-size: 27px; line-height: 1.2; letter-spacing: 0; text-align: left; }
     #rooms .room-card h3::after { content: ""; display: block; width: 46px; height: 3px; margin-top: 16px; border-radius: 2px; background: #f7b733; }
     #rooms .room-card.con-chips .room-incluye { display: none; }
-    #rooms .room-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
-    #rooms .room-chips li { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 9px 14px; border-radius: 999px; background: #f6f3ec; color: #333; font: 500 13px/1.1 Inter, system-ui, sans-serif; }
-    #rooms .room-chips li i { color: #d9961a; font-size: 14px; }
-    #rooms .room-chips li.mas { background: transparent; border: 1px dashed #c9c4b8; color: #666; }
+    #rooms .room-chips, #detalle .room-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+    #rooms .room-chips li, #detalle .room-chips li { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 9px 14px; border-radius: 999px; background: #f6f3ec; color: #333; font: 500 13px/1.1 Inter, system-ui, sans-serif; }
+    #rooms .room-chips li i, #detalle .room-chips li i { color: #d9961a; font-size: 14px; }
+    #rooms .room-chips li.mas, #detalle .room-chips li.mas { background: transparent; border: 1px dashed #c9c4b8; color: #666; }
 
     #rooms .room-cuerpo { container-type: inline-size; }
     #rooms .room-acciones { display: grid; grid-template-columns: 1fr; gap: 12px; margin: auto 0 0; padding: 0; }
@@ -120,26 +120,55 @@
     /* barra de arriba un poco más alta (PC y celular) */
     .site-header { padding: 68px 0; }
     .site-header.scrolled { padding: 25px 0; }
+    /* ===== Ventana de detalles: misma línea visual que las fichas ===== */
+    #detalle { max-width: min(760px, 94vw); border-radius: 24px; background: #fff; color: #555; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+    #detalle::backdrop { background: rgba(10, 10, 10, .72); }
+    #detalle .cerrar { top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #111; font-size: 26px; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); transition: transform .2s ease; }
+    #detalle .cerrar:hover { transform: scale(1.08); }
+    #detalle .detalle-foto { aspect-ratio: 3 / 2; max-height: 360px; }
+    #detalle .detalle-cat { position: absolute; z-index: 2; top: 18px; left: 18px; padding: 8px 14px; border-radius: 999px; background: #f7b733; color: #111; font: 700 11px/1 Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    #detalle .galeria-nav { width: 46px; height: 46px; padding: 0 0 4px; border-radius: 50%; background: #fff; color: #111; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); transition: transform .2s ease; }
+    #detalle .galeria-nav:hover { background: #fff; color: #111; transform: translateY(-50%) scale(1.08); }
+    #detalle .galeria-contador { right: 16px; bottom: 16px; padding: 7px 13px; border-radius: 999px; background: rgba(17, 17, 17, .72); font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .04em; }
+    #detalle .detalle-miniaturas { gap: 10px; padding: 12px 32px 0; }
+    #detalle .detalle-miniaturas button { width: 72px; height: 52px; border-radius: 10px; overflow: hidden; }
+    #detalle .detalle-cuerpo { padding: 22px 32px 28px; }
+    #detalle .detalle-cuerpo h3 { margin: 0; color: #111; font-family: var(--fuente-titulo, 'Playfair Display', Georgia, serif); font-weight: 600; font-size: 32px; line-height: 1.2; }
+    #detalle .detalle-cuerpo h3::after { content: ""; display: block; width: 46px; height: 3px; margin-top: 16px; border-radius: 2px; background: #f7b733; }
+    #detalle .detalle-sub, #detalle .detalle-cols h4 { margin: 18px 0 10px; color: #111; font: 700 11px/1 Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    #detalle .detalle-desc .room-chips { margin: 0; }
+    #detalle .detalle-cols { gap: 14px 28px; margin: 20px 0 22px; padding: 18px 22px; border: 0; border-radius: 18px; background: #f6f3ec; }
+    #detalle .detalle-cols h4 { margin: 0 0 10px; }
+    #detalle .detalle-cols > div:first-child { flex: 0 0 auto; min-width: 120px; }
+    #detalle .detalle-cols > div + div { flex: 1 1 300px; }
+    #detalle .detalle-cap { margin: 0; color: #333; font-size: 15px; }
+    #detalle .detalle-cols ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; color: #333; font-size: 14px; line-height: 1.7; }
+    #detalle .detalle-wa, #detalle .detalle-wa:hover, #detalle .detalle-wa:focus, #detalle .detalle-wa:active { position: sticky; bottom: 14px; z-index: 3; display: flex; box-sizing: border-box; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; padding: 17px 24px; border: 2px solid #111 !important; border-radius: 999px; background: #111 !important; color: #fff !important; box-shadow: 0 8px 22px rgba(0, 0, 0, .28) !important; font: 700 13px/1.1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: transform .2s ease; }
+    #detalle .detalle-wa:hover { transform: scale(1.03); }
+
     /* habitaciones en celular: tarjetas más limpias y ventana que entra en pantalla */
     @media (max-width: 575.98px) {
 
       /* ventana de detalle: centrada en la pantalla, con aire alrededor, y todo el contenido a la vista */
-      #detalle { width: calc(100vw - 24px); max-width: calc(100vw - 24px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); margin: auto; }
-      #detalle .cerrar { position: absolute; top: 8px; right: 8px; }
-      #detalle .detalle-foto { aspect-ratio: 4 / 3; max-height: 30vh; max-height: 30dvh; }
-      #detalle .detalle-miniaturas { padding: 6px 14px 0; }
-      #detalle .detalle-miniaturas button { width: 52px; height: 38px; }
-      #detalle .detalle-cuerpo { padding: 10px 16px 14px; }
-      #detalle .detalle-cuerpo h3 { font-size: 20px; margin-bottom: 4px; }
-      #detalle .detalle-desc { margin-bottom: 0; font-size: 14px; line-height: 1.45; }
-      #detalle .detalle-cols { display: block; margin: 8px 0 10px; padding-top: 8px; }
-      #detalle .detalle-cols h4 { font-size: 14px; margin: 0 0 2px; }
+      #detalle { width: calc(100vw - 24px); max-width: calc(100vw - 24px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); margin: auto; border-radius: 20px; }
+      #detalle .cerrar { top: 10px; right: 10px; width: 38px; height: 38px; font-size: 24px; }
+      #detalle .detalle-foto { aspect-ratio: 4 / 3; max-height: 32vh; max-height: 32dvh; }
+      #detalle .detalle-cat { top: 12px; left: 12px; padding: 7px 12px; font-size: 10px; }
+      #detalle .detalle-miniaturas { padding: 8px 16px 0; }
+      #detalle .detalle-miniaturas button { width: 56px; height: 42px; }
+      #detalle .detalle-cuerpo { padding: 16px 18px 18px; }
+      #detalle .detalle-cuerpo h3 { font-size: 22px; margin-bottom: 0; }
+      #detalle .detalle-cuerpo h3::after { margin-top: 10px; }
+      #detalle .detalle-sub { margin: 14px 0 8px; }
+      #detalle .room-chips li { padding: 7px 11px; font-size: 12px; }
+      #detalle .detalle-cols { display: block; margin: 14px 0 16px; padding: 14px 16px; border-radius: 16px; }
+      #detalle .detalle-cols h4 { margin: 0 0 4px; }
       #detalle .detalle-cols > div:first-child h4, #detalle .detalle-cols > div:first-child .detalle-cap { display: inline; }
       #detalle .detalle-cols > div:first-child h4::after { content: ": "; }
-      #detalle .detalle-cols > div + div { margin-top: 6px; }
+      #detalle .detalle-cols > div + div { margin-top: 10px; }
       #detalle .detalle-cap { margin-bottom: 0; font-size: 14px; }
-      #detalle .detalle-cols ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 8px; font-size: 12.5px; line-height: 1.35; }
-      #detalle .detalle-wa { width: 100%; }
+      #detalle .detalle-cols ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; font-size: 12.5px; line-height: 1.35; }
+      #detalle .detalle-wa { min-height: 50px; padding: 15px 18px; }
     }
     /* encabezado en celular: logo a la izquierda y hamburguesa a la derecha, alineados */
     @media (max-width: 767.98px) {
@@ -1104,6 +1133,7 @@
     <button type="button" class="cerrar" aria-label="Cerrar">&times;</button>
     <div class="detalle-galeria">
       <img class="detalle-foto" alt="">
+      <span class="detalle-cat" hidden></span>
       <button type="button" class="galeria-nav galeria-ant" aria-label="Foto anterior">&lsaquo;</button>
       <button type="button" class="galeria-nav galeria-sig" aria-label="Foto siguiente">&rsaquo;</button>
       <span class="galeria-contador" aria-live="polite"></span>
@@ -1111,7 +1141,8 @@
     <div class="detalle-miniaturas" hidden></div>
     <div class="detalle-cuerpo">
       <h3 id="detalle-titulo"></h3>
-      <p class="detalle-desc"></p>
+      <h4 class="detalle-sub">Incluye</h4>
+      <div class="detalle-desc"></div>
       <div class="detalle-cols">
         <div>
           <h4>Capacidad</h4>
@@ -1266,6 +1297,27 @@
         if (/seguridad/.test(t)) return 'fa-lock';
         return 'fa-check';
       }
+      function crearChips(items, tope) {
+        var destacado = function (x) { return /jacuzzi|ba\u00f1era/i.test(x) ? 1 : 0; };
+        items = items.slice().sort(function (a, b) { return destacado(b) - destacado(a); }); // el jacuzzi siempre a la vista
+        var ul = document.createElement('ul');
+        ul.className = 'room-chips';
+        items.slice(0, tope).forEach(function (x) {
+          var li = document.createElement('li'), i = document.createElement('i');
+          i.className = 'fa ' + icono(x);
+          i.setAttribute('aria-hidden', 'true');
+          li.appendChild(i);
+          li.appendChild(document.createTextNode(x));
+          ul.appendChild(li);
+        });
+        if (items.length > tope) {
+          var mas = document.createElement('li');
+          mas.className = 'mas';
+          mas.textContent = '+' + (items.length - tope) + ' m\u00e1s';
+          ul.appendChild(mas);
+        }
+        return ul;
+      }
       tarjetas.forEach(function (t) {
         var foto = t.querySelector('.room-foto'), inc = t.querySelector('.room-incluye');
         if (!foto || !inc || t.classList.contains('con-chips')) return;
@@ -1277,24 +1329,7 @@
         }
         var items = inc.textContent.split(' \u00b7 ').map(function (x) { return x.trim(); }).filter(Boolean);
         if (!items.length) return;
-        var destacado = function (x) { return /jacuzzi|ba\u00f1era/i.test(x) ? 1 : 0; };
-        items.sort(function (a, b) { return destacado(b) - destacado(a); }); // el jacuzzi siempre a la vista
-        var ul = document.createElement('ul');
-        ul.className = 'room-chips';
-        items.slice(0, 4).forEach(function (x) {
-          var li = document.createElement('li'), i = document.createElement('i');
-          i.className = 'fa ' + icono(x);
-          i.setAttribute('aria-hidden', 'true');
-          li.appendChild(i);
-          li.appendChild(document.createTextNode(x));
-          ul.appendChild(li);
-        });
-        if (items.length > 4) {
-          var mas = document.createElement('li');
-          mas.className = 'mas';
-          mas.textContent = '+' + (items.length - 4) + ' m\u00e1s';
-          ul.appendChild(mas);
-        }
+        var ul = crearChips(items, 4);
         inc.parentNode.insertBefore(ul, inc);
         t.classList.add('con-chips');
       });
@@ -1346,11 +1381,16 @@
 
         var t = btn.closest('.room-card');
         var nombre = t.querySelector('h3').textContent.trim();
-        var incluye = t.querySelector('.room-incluye').textContent.trim().split(' · ').join(', ');
+        var servicios = t.querySelector('.room-incluye').textContent.trim().split(' \u00b7 ').map(function (x) { return x.trim(); }).filter(Boolean);
 
         armarGaleria(t, nombre);
         ficha.querySelector('#detalle-titulo').textContent = nombre;
-        ficha.querySelector('.detalle-desc').textContent = 'Incluye: ' + incluye + '.';
+        var desc = ficha.querySelector('.detalle-desc');
+        desc.textContent = '';
+        desc.appendChild(crearChips(servicios, 99));
+        var etiqueta = ficha.querySelector('.detalle-cat');
+        etiqueta.textContent = NOMBRE_CAT[t.dataset.categoria] || '';
+        etiqueta.hidden = !etiqueta.textContent;
         ficha.querySelector('.detalle-cap').textContent = t.dataset.capacidad;
         ficha.querySelector('.detalle-wa').href = linkWhatsapp(nombre);
         ficha.showModal();
