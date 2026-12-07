@@ -19,3 +19,8 @@
 .nv-colgante.visible { opacity: 1; transform: none; }
 @media (max-width: 600px) { .nv-colgante { width: 54px; height: 84px; right: 6px; } .nv-colgante.izq { left: 6px; } }
 @media (prefers-reduced-motion: reduce) { .nv-colgante { transition: none; transform: none; } }
+
+/* gorrito del logo y arbolito */
+.nv-gorro { position: absolute; top: 0; left: 0; width: 46%; height: auto; transform: translate(-32%, -58%) rotate(-18deg); pointer-events: none; z-index: 6; }
+.nv-arbol { position: absolute; left: 4%; bottom: 0; width: 130px; height: auto; pointer-events: none; z-index: 4; }
+@media (max-width: 767px) { .nv-arbol { width: 62px; left: 6px; } }
