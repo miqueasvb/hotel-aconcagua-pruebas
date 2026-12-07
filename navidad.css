@@ -12,3 +12,10 @@
 @keyframes nv-mece { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @keyframes nv-cae { to { transform: translate(30px, 105vh); } }
 @media (prefers-reduced-motion: reduce) { .nv-nieve { display: none; } .nv-luz, .nv-bola { animation: none; } }
+
+/* adornos de las secciones */
+.nv-colgante { position: absolute; top: 0; right: 3%; width: 96px; height: 150px; pointer-events: none; z-index: 5; opacity: 0; transform: translateY(-40px); transition: opacity .7s ease, transform .7s ease; }
+.nv-colgante.izq { right: auto; left: 3%; }
+.nv-colgante.visible { opacity: 1; transform: none; }
+@media (max-width: 600px) { .nv-colgante { width: 54px; height: 84px; right: 6px; } .nv-colgante.izq { left: 6px; } }
+@media (prefers-reduced-motion: reduce) { .nv-colgante { transition: none; transform: none; } }
