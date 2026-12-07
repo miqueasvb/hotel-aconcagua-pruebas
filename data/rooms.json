@@ -6,6 +6,7 @@
   "capacidad": "1 o 2 personas",
   "personas": 2,
   "categoria": "estandar",
+  "oculta": false,
   "portada": "images/1.webp",
   "fotos": [
    "images/11-4-.webp",
@@ -25,6 +26,7 @@
   "capacidad": "1 o 2 personas",
   "personas": 2,
   "categoria": "ejecutiva",
+  "oculta": false,
   "portada": "images/2.webp",
   "fotos": [
    "images/11-1-.webp",
@@ -41,6 +43,7 @@
   "capacidad": "1 o 2 personas",
   "personas": 2,
   "categoria": "estandar",
+  "oculta": false,
   "portada": "images/3.webp",
   "fotos": [
    "images/11-41-.webp"
@@ -53,6 +56,7 @@
   "capacidad": "1 o 2 personas",
   "personas": 2,
   "categoria": "ejecutiva",
+  "oculta": false,
   "portada": "images/4.webp",
   "fotos": []
  },
@@ -63,6 +67,7 @@
   "capacidad": "1 o 2 personas",
   "personas": 2,
   "categoria": "suite",
+  "oculta": false,
   "portada": "images/5.webp",
   "fotos": [
    "images/11-39-.webp",
@@ -77,6 +82,7 @@
   "capacidad": "1 o 2 personas",
   "personas": 2,
   "categoria": "suite",
+  "oculta": false,
   "portada": "images/6.webp",
   "fotos": [
    "images/11-2-.webp",
@@ -92,6 +98,7 @@
   "capacidad": "1 o 2 personas",
   "personas": 2,
   "categoria": "suite",
+  "oculta": false,
   "portada": "images/7.webp",
   "fotos": [
    "images/11-35-.webp"
@@ -104,6 +111,7 @@
   "capacidad": "1 a 3 personas",
   "personas": 3,
   "categoria": "estandar",
+  "oculta": false,
   "portada": "images/8.webp",
   "fotos": []
  },
@@ -114,6 +122,7 @@
   "capacidad": "1 a 3 personas",
   "personas": 3,
   "categoria": "ejecutiva",
+  "oculta": false,
   "portada": "images/9.webp",
   "fotos": [
    "images/11-36-.webp"
@@ -126,6 +135,7 @@
   "capacidad": "3 o 4 personas",
   "personas": 4,
   "categoria": "estandar",
+  "oculta": false,
   "portada": "images/whatsapp-image-2026-07-21-at-18.50.48.jpeg",
   "fotos": [
    "images/whatsapp-image-2026-10-14-at-09.44.00-2-.jpeg",
@@ -139,6 +149,7 @@
   "capacidad": "3 o 4 personas",
   "personas": 4,
   "categoria": "ejecutiva",
+  "oculta": false,
   "portada": "images/11.webp",
   "fotos": [
    "images/11-40-.webp"
@@ -151,9 +162,21 @@
   "capacidad": "5 o 6 personas",
   "personas": 6,
   "categoria": "estandar",
+  "oculta": false,
   "portada": "images/whatsapp-image-2026-10-12-at-14.25.10-1-.jpeg",
   "fotos": [
    "images/whatsapp-image-2026-10-12-at-14.25.10-2-.jpeg"
   ]
+ },
+ {
+  "id": "h1796658950936",
+  "titulo": "asd",
+  "incluye": "asd",
+  "capacidad": "1 o 2 personas",
+  "personas": 2,
+  "categoria": "suite",
+  "oculta": false,
+  "portada": "/uploads/mxdgctqb-0d1741ad-421f-4914-bc46-97731d432f55.webp",
+  "fotos": []
  }
 ]
