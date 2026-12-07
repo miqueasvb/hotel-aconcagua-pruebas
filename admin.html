@@ -317,7 +317,7 @@ function ir(v) {
   vista = v;
   ['inicio', 'rooms', 'gal'].forEach((x) => { $('#v-' + x).hidden = x !== v; });
   $('#volver').hidden = v === 'inicio';
-  $('#titulo-barra').textContent = { inicio: 'Panel del hotel', rooms: 'Habitaciones', gal: 'Galería de fotos' }[v];
+  $('#titulo-barra').textContent = { inicio: 'Panel del Hotel Aconcagua', rooms: 'Habitaciones', gal: 'Galería de fotos' }[v];
   if (v === 'inicio') pintarInicio();
   if (v === 'gal') pintarGal();
   scrollTo(0, 0);
