@@ -80,9 +80,24 @@
   }
 
   function gorroYArbol() {
-    var logo = document.querySelector('.bienvenida .img-absolute');
-    if (logo) {
-      logo.insertAdjacentHTML('beforeend', '<svg class="nv-gorro" viewBox="0 0 120 100" aria-hidden="true">' +
+    // el gorrito va sobre la H del título de bienvenida
+    var titulo = document.querySelector('.bienvenida h2');
+    if (titulo) {
+      var texto = titulo.textContent.trim();
+      titulo.textContent = texto.slice(1);
+      var letra = document.createElement('span');
+      letra.className = 'nv-letra';
+      letra.textContent = texto.charAt(0);
+      titulo.insertBefore(letra, titulo.firstChild);
+      // la primera palabra no se parte entre la H y el resto
+      var palabra = document.createElement('span');
+      palabra.style.whiteSpace = 'nowrap';
+      var resto = titulo.lastChild, corte = (resto.textContent + ' ').indexOf(' ');
+      titulo.insertBefore(palabra, letra);
+      palabra.appendChild(letra);
+      palabra.appendChild(document.createTextNode(resto.textContent.slice(0, corte)));
+      resto.textContent = resto.textContent.slice(corte);
+      letra.insertAdjacentHTML('beforeend', '<svg class="nv-gorro" viewBox="0 0 120 100" aria-hidden="true">' +
         '<path d="M18 76C24 38 48 10 72 12c22 2 32 22 34 44-10-12-18-16-24-14 8 10 11 22 12 34z" fill="#b51f2e"/>' +
         '<path d="M72 12c22 2 32 22 34 44-10-12-18-16-24-14-2-14-8-24-10-30z" fill="#8f1724"/>' +
         '<rect x="10" y="70" width="92" height="22" rx="11" fill="#fff" stroke="#ddd"/>' +
