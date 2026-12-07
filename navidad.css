@@ -1,9 +1,14 @@
-.nv-capa { position: fixed; inset: 0; pointer-events: none; z-index: 9000; overflow: hidden; }
-.nv-luces { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; height: 24px; border-top: 1px solid rgba(40,70,50,.8); }
-.nv-luces i { width: 8px; height: 12px; margin-top: 3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: nv-brillo 2.4s ease-in-out infinite; }
-.nv-luces i:nth-child(even) { margin-top: 8px; animation-delay: 1.2s; }
-.nv-copo { position: absolute; top: -12px; border-radius: 50%; background: #fff; box-shadow: 0 0 4px rgba(120,150,190,.7); animation: nv-cae linear infinite; }
-.nv-saludo { position: fixed; left: 16px; bottom: 18px; z-index: 9001; padding: 11px 18px; border-radius: 999px; background: #14452f; color: #fff; font: 600 13px/1 Inter, system-ui, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-@keyframes nv-brillo { 50% { opacity: .35; } }
-@keyframes nv-cae { to { transform: translate(40px, 105vh); } }
-@media (prefers-reduced-motion: reduce) { .nv-copo { display: none; } .nv-luces i { animation: none; } }
+.nv-techo, .nv-nieve { left: 0; width: 100%; pointer-events: none; overflow: hidden; z-index: 900; }
+.nv-techo { position: absolute; top: 0; height: 230px; }
+.nv-nieve { position: fixed; top: 0; height: 100%; }
+.nv-techo svg { position: absolute; top: 0; display: block; }
+.nv-luces { left: 0; width: 100%; height: 56px; }
+.nv-rama { width: clamp(130px, 20vw, 260px); height: auto; left: 0; }
+.nv-rama.der { left: auto; right: 0; transform: scaleX(-1); }
+.nv-luz { fill: #ffe3a1; filter: drop-shadow(0 0 5px #ffc34d); animation: nv-brillo 3s ease-in-out infinite; }
+.nv-bola { transform-box: fill-box; transform-origin: top center; animation: nv-mece 5s ease-in-out infinite alternate; }
+.nv-copo { position: absolute; top: -10px; border-radius: 50%; background: #fff; box-shadow: 0 0 5px rgba(110,140,180,.6); opacity: .8; animation: nv-cae linear infinite; }
+@keyframes nv-brillo { 50% { opacity: .45; } }
+@keyframes nv-mece { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes nv-cae { to { transform: translate(30px, 105vh); } }
+@media (prefers-reduced-motion: reduce) { .nv-nieve { display: none; } .nv-luz, .nv-bola { animation: none; } }
