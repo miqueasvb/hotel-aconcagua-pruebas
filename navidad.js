@@ -79,6 +79,28 @@
     });
   }
 
+  function gorroYArbol() {
+    var logo = document.querySelector('.bienvenida .img-absolute');
+    if (logo) {
+      logo.insertAdjacentHTML('beforeend', '<svg class="nv-gorro" viewBox="0 0 120 100" aria-hidden="true">' +
+        '<path d="M18 76C24 38 48 10 72 12c22 2 32 22 34 44-10-12-18-16-24-14 8 10 11 22 12 34z" fill="#b51f2e"/>' +
+        '<path d="M72 12c22 2 32 22 34 44-10-12-18-16-24-14-2-14-8-24-10-30z" fill="#8f1724"/>' +
+        '<rect x="10" y="70" width="92" height="22" rx="11" fill="#fff" stroke="#ddd"/>' +
+        '<circle cx="106" cy="59" r="11" fill="#fff" stroke="#ddd"/></svg>');
+    }
+
+    var franja = document.querySelector('.cta-reserva');
+    if (franja) {
+      var luz = [[50, 52], [68, 70], [38, 88], [60, 100], [82, 112], [30, 120], [55, 128]].map(function (p, i) {
+        return '<circle class="nv-luz" cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" style="animation-delay:-' + i * 0.4 + 's"/>';
+      }).join('');
+      franja.insertAdjacentHTML('beforeend', '<svg class="nv-arbol" viewBox="0 0 120 160" aria-hidden="true">' +
+        '<rect x="52" y="134" width="16" height="16" fill="#6b4426"/><rect x="40" y="148" width="40" height="12" rx="2" fill="#a8202c"/>' +
+        '<path d="M60 18L90 64H76l26 36H86l26 38H8l26-38H18l26-36H30z" fill="#23603f" stroke="#c9a45c" stroke-width="1.5" stroke-linejoin="round"/>' +
+        '<path d="M60 2l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z" fill="#f2c14e"/>' + luz + '</svg>');
+    }
+  }
+
   function decorar() {
     var css = crear('link', '', document.head);
     css.rel = 'stylesheet';
@@ -91,6 +113,7 @@
       techo.innerHTML = luces() + rama('') + rama(' der');
 
       adornarSecciones();
+      gorroYArbol();
 
       var copos = window.innerWidth < 600 ? 14 : 30;
       for (var j = 0; j < copos; j++) {
