@@ -114,6 +114,24 @@ export default async (req) => {
       return json({ rooms: r?.datos ?? null, gallery: g?.datos ?? null, bases: { rooms: r?.sha ?? null, gallery: g?.sha ?? null } });
     }
 
+    /* ---- decoración navideña: se publica apenas se toca el botón ---- */
+    if (ruta === "navidad") {
+      const actual = await leer("data/navidad.json");
+      if (req.method === "GET") return json({ activa: !!actual?.datos.activa });
+      if (req.method === "PUT") {
+        const activa = (await req.json().catch(() => ({}))).activa === true;
+        if (!!actual?.datos.activa !== activa) {
+          await gh(`${repo()}/contents/data/navidad.json`, "PUT", {
+            message: `Panel: decoración navideña ${activa ? "activada" : "desactivada"}`,
+            content: Buffer.from(JSON.stringify({ activa }) + "\n").toString("base64"),
+            sha: actual?.sha,
+            branch: rama(),
+          });
+        }
+        return json({ activa });
+      }
+    }
+
     /* ---- subir foto: ya viene comprimida; se guarda como blob de Git, sin commit todavía ---- */
     if (ruta === "photo" && req.method === "POST") {
       const { data, thumb } = await req.json().catch(() => ({}));
