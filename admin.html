@@ -114,6 +114,19 @@ dialog::backdrop{background:rgba(20,28,36,.6)}
 .marca img{height:40px;width:auto}
 .firma{margin:28px 16px;padding:16px;border-radius:16px;background:#0d1017;font-size:11px}
 .firma{flex-wrap:wrap}
+/* tarjeta navideña */
+.navi{display:flex;align-items:center;gap:24px;margin-top:20px;padding:22px 26px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#123a2b,#0b1f19);box-shadow:0 10px 30px rgba(11,31,25,.25)}
+.navi svg{flex:none;width:110px;height:auto}
+.navi h3{margin:0;font:600 22px 'Playfair Display',Georgia,serif}
+.navi p{margin:4px 0 14px;opacity:.8}
+.navi .btn{border-radius:999px;margin:0 6px 6px 0;background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.navi #nav-on:not(:disabled){background:#f2c14e;border-color:#f2c14e;color:#1c2733}
+.navi .luz,.navi .estrella{fill:#5b6b64;transition:fill .4s,filter .4s}
+.navi.on .luz{fill:currentColor;filter:drop-shadow(0 0 4px currentColor);animation:titila 1.6s ease-in-out infinite}
+.navi.on .estrella{fill:#ffd75e;filter:drop-shadow(0 0 7px #ffc933)}
+@keyframes titila{50%{opacity:.4}}
+@media(max-width:480px){.navi{gap:14px;padding:18px}.navi svg{width:76px}}
+@media(prefers-reduced-motion:reduce){.navi.on .luz{animation:none}}
 </style>
 </head>
 <body>
@@ -145,11 +158,12 @@ dialog::backdrop{background:rgba(20,28,36,.6)}
       <button class="tarjeta" data-ir="rooms"><img class="tj-img" id="tj-rooms-img" alt=""><div class="tj-txt"><h3>Habitaciones</h3><p id="tj-rooms-n"></p><span class="ir">Editar habitaciones</span></div></button>
       <button class="tarjeta" data-ir="gal"><img class="tj-img" id="tj-gal-img" alt=""><div class="tj-txt"><h3>Galería de fotos</h3><p id="tj-gal-n"></p><span class="ir">Editar galería</span></div></button>
     </div>
-    <div class="aviso" style="display:block;margin-top:20px">
-      <b>Decoración navideña</b>
-      <p id="nav-estado">Consultando…</p>
-      <div style="margin-top:10px">
-        <button class="btn pri" id="nav-on" disabled>Activar</button>
+    <div class="navi" id="navi">
+      <svg viewBox="0 0 120 160" aria-hidden="true"><rect x="52" y="134" width="16" height="14" fill="#7a4e2d"/><rect x="40" y="147" width="40" height="12" rx="3" fill="#a8202c"/><path d="M60 20L90 64H76l26 36H86l26 38H8l26-38H18l26-36H30z" fill="#2c7a52" stroke="#2c7a52" stroke-width="4" stroke-linejoin="round"/><circle class="luz" cx="60" cy="46" r="3.6" style="color:#ff6b6b;animation-delay:-0.00s"/><circle class="luz" cx="49" cy="66" r="3.6" style="color:#ffd166;animation-delay:-0.35s"/><circle class="luz" cx="70" cy="72" r="3.6" style="color:#6ec6ff;animation-delay:-0.70s"/><circle class="luz" cx="42" cy="92" r="3.6" style="color:#6ec6ff;animation-delay:-1.05s"/><circle class="luz" cx="63" cy="96" r="3.6" style="color:#ff6b6b;animation-delay:-1.40s"/><circle class="luz" cx="82" cy="101" r="3.6" style="color:#ffd166;animation-delay:-1.75s"/><circle class="luz" cx="33" cy="120" r="3.6" style="color:#ffd166;animation-delay:-2.10s"/><circle class="luz" cx="56" cy="122" r="3.6" style="color:#ff8fd0;animation-delay:-2.45s"/><circle class="luz" cx="78" cy="124" r="3.6" style="color:#6ec6ff;animation-delay:-2.80s"/><circle class="luz" cx="92" cy="127" r="3.6" style="color:#ff6b6b;animation-delay:-3.15s"/><path class="estrella" d="M60 2l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg>
+      <div>
+        <h3>Decoración navideña</h3>
+        <p id="nav-estado">Consultando…</p>
+        <button class="btn" id="nav-on" disabled>Activar</button>
         <button class="btn" id="nav-off" disabled>Desactivar</button>
       </div>
     </div>
@@ -271,6 +285,7 @@ $('#salir').onclick = () => { if (!hayCambios() || confirm('Tenés cambios sin g
 // decoración navideña
 function pintarNavidad(activa) {
   $('#nav-estado').textContent = activa ? 'Está activada.' : 'Está desactivada.';
+  $('#navi').classList.toggle('on', activa);
   $('#nav-on').disabled = activa;
   $('#nav-off').disabled = !activa;
 }
