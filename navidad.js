@@ -52,6 +52,33 @@
       bola(52, 128, 17, '#a8202c') + bola(96, 98, 13, '#d9a93f') + bola(142, 76, 10, '#a8202c') + '</svg>';
   }
 
+  // estrella y esfera colgando en cada sección después del inicio
+  function adornarSecciones() {
+    var svg = '<svg viewBox="0 0 96 150" width="100%" height="100%">' +
+      '<g class="nv-bola"><path d="M28 0V82" stroke="#c9a45c"/>' +
+      '<path d="M28 80l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z" fill="#d9a93f"/></g>' +
+      '<g class="nv-bola" style="animation-delay:-2s"><path d="M68 0V45" stroke="#c9a45c"/>' +
+      '<rect x="64" y="42" width="8" height="6" rx="1.5" fill="#c9a45c"/>' +
+      '<circle cx="68" cy="62" r="15" fill="#a8202c"/><circle cx="63" cy="57" r="3.5" fill="#fff" opacity=".55"/></g></svg>';
+
+    var mirar = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        e.target.querySelector('.nv-colgante').classList.toggle('visible', e.isIntersecting);
+      });
+    });
+
+    var secciones = Array.prototype.filter.call(document.querySelectorAll('section'), function (s) {
+      return s.id !== 'inicio';
+    });
+    secciones.forEach(function (sec, i) {
+      if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
+      var ad = crear('div', 'nv-colgante' + (i % 2 ? ' izq' : ''), sec);
+      ad.setAttribute('aria-hidden', 'true');
+      ad.innerHTML = svg;
+      mirar.observe(sec);
+    });
+  }
+
   function decorar() {
     var css = crear('link', '', document.head);
     css.rel = 'stylesheet';
@@ -62,6 +89,8 @@
       techo.setAttribute('aria-hidden', 'true');
       nieve.setAttribute('aria-hidden', 'true');
       techo.innerHTML = luces() + rama('') + rama(' der');
+
+      adornarSecciones();
 
       var copos = window.innerWidth < 600 ? 14 : 30;
       for (var j = 0; j < copos; j++) {
