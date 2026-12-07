@@ -102,11 +102,23 @@ dialog::backdrop{background:rgba(20,28,36,.6)}
 @media(max-width:560px){.fila{flex-wrap:wrap}.fila .acc{width:100%;justify-content:flex-start}.dos{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.toast{animation:sube .2s}}
 @keyframes sube{from{opacity:0;transform:translate(-50%,8px)}}
+/* marca Rubit Studios */
+#login{background:radial-gradient(circle at 50% 0,#2b3446,#0d1017 70%);align-content:center;gap:22px}
+#login form{border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.45);text-align:center}
+#login .campo{text-align:left}
+#login input{border-radius:12px}
+#login .btn{border-radius:999px;padding:12px}
+#login .btn.pri{background:#111;border-color:#111}
+.marca{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+.marca img{height:44px;width:auto}
+.firma{margin:28px 16px;padding:16px;border-radius:16px;background:#0d1017;font-size:11px}
+.firma img{height:28px}
 </style>
 </head>
 <body>
 
 <section id="login">
+  <div class="marca"><img src="/images/logo-rubit.png" alt="" onerror="this.remove()"><span>Rubit Studios</span></div>
   <form id="f-login">
     <h1>Hotel Aconcagua</h1>
     <p>Ingresá para editar las habitaciones.</p>
@@ -131,6 +143,14 @@ dialog::backdrop{background:rgba(20,28,36,.6)}
     <div class="tarjetas">
       <button class="tarjeta" data-ir="rooms"><img class="tj-img" id="tj-rooms-img" alt=""><div class="tj-txt"><h3>Habitaciones</h3><p id="tj-rooms-n"></p><span class="ir">Editar habitaciones</span></div></button>
       <button class="tarjeta" data-ir="gal"><img class="tj-img" id="tj-gal-img" alt=""><div class="tj-txt"><h3>Galería de fotos</h3><p id="tj-gal-n"></p><span class="ir">Editar galería</span></div></button>
+    </div>
+    <div class="aviso" style="margin-top:20px">
+      <b>Decoración navideña</b>
+      <p id="nav-estado">Consultando…</p>
+      <div style="margin-top:10px">
+        <button class="btn pri" id="nav-on" disabled>Activar</button>
+        <button class="btn" id="nav-off" disabled>Desactivar</button>
+      </div>
     </div>
     <div class="aviso" id="aviso-opt" style="display:none;margin-top:20px">
       <b>Hay fotos sin optimizar.</b> Se pueden comprimir para que el sitio cargue más rápido.
@@ -165,6 +185,7 @@ dialog::backdrop{background:rgba(20,28,36,.6)}
     </div>
     <div id="lista"></div>
   </main>
+  <footer class="marca firma"><img src="/images/logo-rubit.png" alt="" onerror="this.remove()"><span>Panel desarrollado por Rubit Studios</span></footer>
 </div>
 
 <dialog id="editor">
@@ -246,7 +267,27 @@ function salir() {
 }
 $('#salir').onclick = () => { if (!hayCambios() || confirm('Tenés cambios sin guardar. ¿Salir igual?')) salir(); };
 
+// decoración navideña
+function pintarNavidad(activa) {
+  $('#nav-estado').textContent = activa ? 'Está activada.' : 'Está desactivada.';
+  $('#nav-on').disabled = activa;
+  $('#nav-off').disabled = !activa;
+}
+async function cambiarNavidad(activa) {
+  $('#nav-on').disabled = $('#nav-off').disabled = true;
+  try {
+    pintarNavidad((await api('navidad', { method: 'PUT', body: JSON.stringify({ activa }) })).activa);
+    aviso('Listo. El sitio se actualiza en un par de minutos.');
+  } catch (e) {
+    pintarNavidad(!activa);
+    aviso(e.message, true);
+  }
+}
+$('#nav-on').onclick = () => cambiarNavidad(true);
+$('#nav-off').onclick = () => cambiarNavidad(false);
+
 async function entrar() {
+  api('navidad').then((d) => pintarNavidad(d.activa)).catch(() => { $('#nav-estado').textContent = 'No se pudo consultar. Recargá el panel.'; });
   const d = await api('content');
   rooms = d.rooms || []; gal = d.gallery || []; bases = d.bases;
   $('#aviso').style.display = 'none';
