@@ -7,7 +7,7 @@
   "personas": 2,
   "categoria": "estandar",
   "oculta": false,
-  "portada": "images/1.webp",
+  "portada": "/uploads/mxdi5o3h-692d63d9-4305-4765-9569-cb9cd7d7660e.webp",
   "fotos": []
  },
  {
@@ -18,7 +18,7 @@
   "personas": 2,
   "categoria": "ejecutiva",
   "oculta": false,
-  "portada": "images/2.webp",
+  "portada": "/uploads/mxdi5p3s-af500d40-e9b3-436e-b8cd-4275394b22d1.webp",
   "fotos": []
  },
  {
@@ -29,7 +29,7 @@
   "personas": 2,
   "categoria": "estandar",
   "oculta": false,
-  "portada": "images/3.webp",
+  "portada": "/uploads/mxdi5put-ccffe12f-7054-4daf-b7a6-c2ad098f4c3a.webp",
   "fotos": []
  },
  {
@@ -40,7 +40,7 @@
   "personas": 2,
   "categoria": "ejecutiva",
   "oculta": false,
-  "portada": "images/4.webp",
+  "portada": "/uploads/mxdi5qlt-c837c636-a636-4017-8f00-4aec86154e2c.webp",
   "fotos": []
  },
  {
@@ -51,7 +51,7 @@
   "personas": 2,
   "categoria": "suite",
   "oculta": false,
-  "portada": "images/5.webp",
+  "portada": "/uploads/mxdi5rbe-26cab1a1-ef22-4203-a55e-3aad70384023.webp",
   "fotos": []
  },
  {
@@ -62,7 +62,7 @@
   "personas": 2,
   "categoria": "suite",
   "oculta": false,
-  "portada": "images/6.webp",
+  "portada": "/uploads/mxdi5shk-e000044b-199b-4131-bac2-e56b1435f26a.webp",
   "fotos": []
  },
  {
@@ -73,7 +73,7 @@
   "personas": 2,
   "categoria": "suite",
   "oculta": false,
-  "portada": "images/7.webp",
+  "portada": "/uploads/mxdi5t92-184996d9-2606-476f-ae99-ecbf47b8f4ae.webp",
   "fotos": []
  },
  {
@@ -84,7 +84,7 @@
   "personas": 3,
   "categoria": "estandar",
   "oculta": false,
-  "portada": "images/8.webp",
+  "portada": "/uploads/mxdi5u24-8dbc9edb-2657-4faa-9b3a-7d8ebd2cb872.webp",
   "fotos": []
  },
  {
@@ -95,7 +95,7 @@
   "personas": 3,
   "categoria": "ejecutiva",
   "oculta": false,
-  "portada": "images/9.webp",
+  "portada": "/uploads/mxdi5urf-6e17fbcc-2f5f-4ea9-8ffc-61c36e26485f.webp",
   "fotos": []
  },
  {
@@ -106,7 +106,7 @@
   "personas": 4,
   "categoria": "estandar",
   "oculta": false,
-  "portada": "images/whatsapp-image-2026-07-21-at-18.50.48.jpeg",
+  "portada": "/uploads/mxdi5via-f47fb03f-4c4d-40d2-9ff5-5e0369a7be30.webp",
   "fotos": []
  },
  {
@@ -117,7 +117,7 @@
   "personas": 4,
   "categoria": "ejecutiva",
   "oculta": false,
-  "portada": "images/11.webp",
+  "portada": "/uploads/mxdi5w7o-106a0711-54fa-483d-97c2-52f5fc0ec414.webp",
   "fotos": []
  },
  {
@@ -128,7 +128,7 @@
   "personas": 6,
   "categoria": "estandar",
   "oculta": false,
-  "portada": "images/whatsapp-image-2026-10-12-at-14.25.10-1-.jpeg",
+  "portada": "/uploads/mxdi5x0h-4f585f48-5841-4036-841a-0c43a2280917.webp",
   "fotos": []
  }
 ]

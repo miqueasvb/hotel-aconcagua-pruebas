@@ -3,71 +3,71 @@
   "nombre": "Habitaciones",
   "fotos": [
    {
-    "src": "images/11-1-.webp",
+    "src": "/uploads/mxdi5xu8-501c1222-0917-42d9-adbf-0ccc9ccc00cd.webp",
     "titulo": "Habitación matrimonial ejecutiva"
    },
    {
-    "src": "images/4.webp",
+    "src": "/uploads/mxdi5qlt-c837c636-a636-4017-8f00-4aec86154e2c.webp",
     "titulo": "Habitación twin ejecutiva"
    },
    {
-    "src": "images/whatsapp-image-2026-10-14-at-09.44.00-2-.jpeg",
+    "src": "/uploads/mxdi5yn5-753cccf8-7f19-4a25-b6c8-db54a64ec61e.webp",
     "titulo": "Habitación cuádruple estándar"
    },
    {
-    "src": "images/whatsapp-image-2026-07-22-at-08.58.24.jpeg",
+    "src": "/uploads/mxdi5zxe-4568893e-8d45-43a1-8766-e38b7f17d356.webp",
     "titulo": "cuádruple estándar con bicama."
    },
    {
-    "src": "images/11-4-.webp",
+    "src": "/uploads/mxdi60qr-870cd37e-b75f-47fa-b157-6b56a03243f2.webp",
     "titulo": "Habitación matrimonial estándar"
    },
    {
-    "src": "images/11-5-.webp",
+    "src": "/uploads/mxdi61kz-916a3878-6ecf-4e6c-a140-ff5ae6e70a5a.webp",
     "titulo": "Habitación matrimonial ejecutiva"
    },
    {
-    "src": "images/whatsapp-image-2026-10-12-at-14.25.10-2-.jpeg",
+    "src": "/uploads/mxdi62fb-60f1e088-bf0b-4cd0-ab3f-a381744196f3.webp",
     "titulo": "Habitación quíntuple o séxtuplo"
    },
    {
-    "src": "images/11-24-.webp",
+    "src": "/uploads/mxdi636e-82fd23bc-5367-4c1e-9fd4-698b99444089.webp",
     "titulo": "Habitación matrimonial estándar"
    },
    {
-    "src": "images/11-25-.webp",
+    "src": "/uploads/mxdi6413-b20dd25f-001d-4632-aa19-0d6e6bc68a2f.webp",
     "titulo": "Habitación matrimonial estándar"
    },
    {
-    "src": "images/11-26-.webp",
+    "src": "/uploads/mxdi64qf-3539b7f0-719c-4fc1-987b-1cb08bda031d.webp",
     "titulo": "Habitación matrimonial ejecutiva"
    },
    {
-    "src": "images/11-27-.webp",
+    "src": "/uploads/mxdi65e0-2abeb9cb-00c4-4bd6-828a-969d54612873.webp",
     "titulo": "Habitación matrimonial estándar"
    },
    {
-    "src": "images/11-28-.webp",
+    "src": "/uploads/mxdi66c7-0f8c5946-f7d9-49bb-9897-9f343771593b.webp",
     "titulo": "Habitación single"
    },
    {
-    "src": "images/11-36-.webp",
+    "src": "/uploads/mxdi674m-b8fbe2b2-7ef8-4514-8221-0924df195d24.webp",
     "titulo": "Habitación triple ejecutiva"
    },
    {
-    "src": "images/11-37-.webp",
+    "src": "/uploads/mxdi67u4-9fc7a86e-0874-416f-8126-2bdbfd77688c.webp",
     "titulo": "Habitación matrimonial estándar"
    },
    {
-    "src": "images/11-38-.webp",
+    "src": "/uploads/mxdi68ha-08c6f9bc-785c-4f07-adb8-64592a094a6a.webp",
     "titulo": "Habitación matrimonial estándar"
    },
    {
-    "src": "images/11-40-.webp",
+    "src": "/uploads/mxdi696b-9925f019-e930-4a15-9567-58511f10ff4a.webp",
     "titulo": "Habitación cuádruple ejecutiva"
    },
    {
-    "src": "images/11-41-.webp",
+    "src": "/uploads/mxdi6a4p-0164f5b1-bf28-4dd1-89bd-efe851caf350.webp",
     "titulo": "Habitación doble twin estándar"
    }
   ]
@@ -76,23 +76,23 @@
   "nombre": "Suites",
   "fotos": [
    {
-    "src": "images/11-2-.webp",
+    "src": "/uploads/mxdi6atw-0af144f5-5db8-4665-b04b-da4abf18436c.webp",
     "titulo": "Habitación Suite Queen"
    },
    {
-    "src": "images/11-6-.webp",
+    "src": "/uploads/mxdi6bk7-224ddd03-f8a6-44e5-9718-7666524294ad.webp",
     "titulo": "Suite Queen"
    },
    {
-    "src": "images/11-7-.webp",
+    "src": "/uploads/mxdi6c5u-22db383b-5dd1-43cd-8960-cfdd0a3b80f2.webp",
     "titulo": "Suite Queen"
    },
    {
-    "src": "images/11-39-.webp",
+    "src": "/uploads/mxdi6cte-c2598fd9-4f45-4d70-9e80-8065480c138b.webp",
     "titulo": "Habitación suite Junior"
    },
    {
-    "src": "images/11-42-.webp",
+    "src": "/uploads/mxdi6dfz-1611ca90-a42e-4ff4-8466-ded768cfe1bc.webp",
     "titulo": "Habitación suite Junior"
    }
   ]
@@ -101,31 +101,31 @@
   "nombre": "Baños",
   "fotos": [
    {
-    "src": "images/11-29-.webp",
+    "src": "/uploads/mxdi6e9x-09d767f5-67d4-4304-8a20-99ef6a3519d1.webp",
     "titulo": "Baño habitación estándar"
    },
    {
-    "src": "images/11-30-.webp",
+    "src": "/uploads/mxdi6f7r-3c3b242c-ba4a-47cc-9a31-ad80fc8b021d.webp",
     "titulo": "Baño habitación ejecutiva"
    },
    {
-    "src": "images/11-31-.webp",
+    "src": "/uploads/mxdi6g9u-563d7add-0083-4df1-be3a-fee5d532ae4e.webp",
     "titulo": "Baño habitación estándar"
    },
    {
-    "src": "images/11-32-.webp",
+    "src": "/uploads/mxdi6h77-f06361ea-7b6f-4ffc-bf92-8aa05303ceef.webp",
     "titulo": "Baño habitación ejecutiva"
    },
    {
-    "src": "images/11-33-.webp",
+    "src": "/uploads/mxdi6hyk-53f3239a-8fda-468f-8378-3781cc2972d8.webp",
     "titulo": "Baño suite Junior"
    },
    {
-    "src": "images/11-34-.webp",
+    "src": "/uploads/mxdi6itd-da1ef6c2-67bd-4148-9d88-3fb9c4922584.webp",
     "titulo": "Baño suite Queen"
    },
    {
-    "src": "images/11-35-.webp",
+    "src": "/uploads/mxdi6jqx-d7002690-b88c-4158-94ce-c47eed78851f.webp",
     "titulo": "Baño suite King con bañera"
    }
   ]
@@ -134,19 +134,19 @@
   "nombre": "Piscina y patio",
   "fotos": [
    {
-    "src": "images/11-9-.webp",
+    "src": "/uploads/mxdi6klv-c0561d4c-445d-4bd8-a9fe-832420d418d1.webp",
     "titulo": "Zona piscina"
    },
    {
-    "src": "images/11-10-.webp",
+    "src": "/uploads/mxdi6lgg-30764167-4e8a-4e42-b85b-39bfcfa8ac42.webp",
     "titulo": "Zona piscina"
    },
    {
-    "src": "images/11-11-.webp",
+    "src": "/uploads/mxdi6mau-d88b0923-ef73-4ff0-849a-bd14f6826927.webp",
     "titulo": "Zona piscina"
    },
    {
-    "src": "images/11-23-.webp",
+    "src": "/uploads/mxdi6n6g-3079c27f-8efe-4f3f-b314-ee0925368258.webp",
     "titulo": "Patio interno"
    }
   ]
@@ -155,23 +155,23 @@
   "nombre": "Desayuno",
   "fotos": [
    {
-    "src": "images/11-14-.webp",
+    "src": "/uploads/mxdi6nzr-4f7e53f4-7a7a-44e9-a4e9-1370f531c5b5.webp",
     "titulo": "Zona desayunador"
    },
    {
-    "src": "images/11-15-.webp",
+    "src": "/uploads/mxdi6oqs-6490c0ad-10ad-4fb0-885e-3f546c138512.webp",
     "titulo": "Zona desayunador"
    },
    {
-    "src": "images/11-16-.webp",
+    "src": "/uploads/mxdi6pmi-d3407204-e676-4e63-8a8a-143d7ebe3eaf.webp",
     "titulo": "Desayuno"
    },
    {
-    "src": "images/11-17-.webp",
+    "src": "/uploads/mxdi6qu8-197bff31-35ce-4435-b778-d646edbdceb1.webp",
     "titulo": "Desayuno"
    },
    {
-    "src": "images/11-18-.webp",
+    "src": "/uploads/mxdi6rqp-1ca424e8-8673-4f88-b197-51cec033f82f.webp",
     "titulo": "Desayuno"
    }
   ]
@@ -180,27 +180,27 @@
   "nombre": "Espacios del hotel",
   "fotos": [
    {
-    "src": "images/11-12-.webp",
+    "src": "/uploads/mxdi6si8-30f29555-4755-4d20-8b32-20c0b82f2ac2.webp",
     "titulo": "Cochera"
    },
    {
-    "src": "images/11-13-.webp",
+    "src": "/uploads/mxdi6t71-afb5bc81-d8bb-4fad-8941-c9023b971ad3.webp",
     "titulo": "Cochera"
    },
    {
-    "src": "images/11-19-.webp",
+    "src": "/uploads/mxdi6tsx-f9eed63f-a1d7-4e37-8eed-8492b418a68b.webp",
     "titulo": "Pasillo"
    },
    {
-    "src": "images/11-20-.webp",
+    "src": "/uploads/mxdi6uf4-d9f6a43e-7f89-45f5-ae53-4bc746cc1771.webp",
     "titulo": "Pasillo"
    },
    {
-    "src": "images/11-21-.webp",
+    "src": "/uploads/mxdi6v2l-19e236e3-66ec-46fe-9540-22839dda541e.webp",
     "titulo": "Pasillo"
    },
    {
-    "src": "images/11-22-.webp",
+    "src": "/uploads/mxdi6w8w-c71442a0-f636-4654-874d-45374ecc2936.webp",
     "titulo": "Elevador"
    }
   ]
