@@ -954,6 +954,104 @@
     @media (max-width: 575.98px) { .rs-cartel { padding: 12px 24px 11px; } .rs-num { font-size: 30px; } .rs-txt { font-size: 12px; } }
   </style>
 
+  <section class="section" id="turismo">
+    <div class="container">
+      <div class="tur-head reveal reveal-up">
+        <p class="tur-eyebrow">Conocé la ciudad</p>
+        <h2 class="heading tur-title">Turismo en Sáenz Peña</h2>
+        <p class="tur-sub">Ciudad Termal y Capital Nacional del Algodón. Estos son los lugares que no te podés perder durante tu estadía, con la información oficial de la Municipalidad.</p>
+      </div>
+
+      <div class="tur-grid">
+        <a class="tur-card reveal reveal-up" style="--d:0.05s" href="https://www.saenzpena.gob.ar/turismo/termas" target="_blank" rel="noopener">
+          <span class="tur-ico"><i class="fa fa-bath" aria-hidden="true"></i></span>
+          <h3>Termas</h3>
+          <p>Aguas mineromedicinales para el relax y el bienestar. El gran emblema de la Ciudad Termal.</p>
+          <span class="tur-more">Ver información <i class="fa fa-long-arrow-right" aria-hidden="true"></i></span>
+        </a>
+
+        <a class="tur-card reveal reveal-up" style="--d:0.1s" href="https://www.saenzpena.gob.ar/turismo/complejo-ecologico" target="_blank" rel="noopener">
+          <span class="tur-ico"><i class="fa fa-tree" aria-hidden="true"></i></span>
+          <h3>Complejo Ecológico</h3>
+          <p>Parque animal con más de 2.000 ejemplares, reserva botánica y un sendero de más de 1.200 metros.</p>
+          <span class="tur-more">Ver información <i class="fa fa-long-arrow-right" aria-hidden="true"></i></span>
+        </a>
+
+        <a class="tur-card reveal reveal-up" style="--d:0.15s" href="https://www.saenzpena.gob.ar/turismo/ciudad-ninos" target="_blank" rel="noopener">
+          <span class="tur-ico"><i class="fa fa-child" aria-hidden="true"></i></span>
+          <h3>Ciudad de los Niños</h3>
+          <p>Parque temático para pasar una tarde en familia y que los chicos se diviertan.</p>
+          <span class="tur-more">Ver información <i class="fa fa-long-arrow-right" aria-hidden="true"></i></span>
+        </a>
+
+        <a class="tur-card reveal reveal-up" style="--d:0.2s" href="https://www.saenzpena.gob.ar/turismo/casa-cruz" target="_blank" rel="noopener">
+          <span class="tur-ico"><i class="fa fa-home" aria-hidden="true"></i></span>
+          <h3>Casa Cruz</h3>
+          <p>Uno de los sitios históricos más visitados de la ciudad, ideal para conocer su pasado.</p>
+          <span class="tur-more">Ver información <i class="fa fa-long-arrow-right" aria-hidden="true"></i></span>
+        </a>
+
+        <a class="tur-card reveal reveal-up" style="--d:0.25s" href="https://www.saenzpena.gob.ar/turismo/museos-historicos" target="_blank" rel="noopener">
+          <span class="tur-ico"><i class="fa fa-university" aria-hidden="true"></i></span>
+          <h3>Museos Históricos</h3>
+          <p>Un recorrido por la historia y la identidad de Sáenz Peña, con el patrimonio ferroviario incluido.</p>
+          <span class="tur-more">Ver información <i class="fa fa-long-arrow-right" aria-hidden="true"></i></span>
+        </a>
+
+        <a class="tur-card reveal reveal-up" style="--d:0.3s" href="https://www.saenzpena.gob.ar/turismo/cine-municipal" target="_blank" rel="noopener">
+          <span class="tur-ico"><i class="fa fa-film" aria-hidden="true"></i></span>
+          <h3>Cine Municipal</h3>
+          <p>Cartelera y funciones del cine de la ciudad, un buen plan para cerrar el día.</p>
+          <span class="tur-more">Ver información <i class="fa fa-long-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+
+      <div class="tur-foot reveal reveal-up">
+        <a href="https://www.saenzpena.gob.ar/turismo" target="_blank" rel="noopener" class="btn btn-primary">Ver toda la guía de turismo</a>
+        <p>Información oficial de la Municipalidad de Presidencia Roque Sáenz Peña.</p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    /* turismo: tarjetas que llevan a la web oficial de la ciudad */
+    #turismo { background: #111; color: #fff; }
+    #turismo .tur-head { max-width: 680px; margin: 0 auto 56px; text-align: center; }
+    #turismo .tur-eyebrow { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 14px; color: #f7b733; font: 600 12px/1 var(--fuente); letter-spacing: .32em; text-transform: uppercase; }
+    #turismo .tur-eyebrow::before, #turismo .tur-eyebrow::after { content: ""; width: 38px; height: 1px; background: rgba(247, 183, 51, .6); }
+    #turismo .tur-title { margin: 0 0 16px; color: #fff; font-size: 50px; }
+    #turismo .tur-sub { margin: 0; color: rgba(255, 255, 255, .72); font-size: 1.05rem; line-height: 1.7; }
+
+    #turismo .tur-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 1080px; margin: 0 auto; }
+    #turismo .tur-card { position: relative; display: flex; flex-direction: column; padding: 36px 30px 30px; background: #1b1b1b; border: 1px solid rgba(255, 255, 255, .08); border-bottom: 3px solid transparent; border-radius: 22px; color: #fff; text-decoration: none; transition: transform .35s ease, border-color .35s ease, background-color .35s ease, box-shadow .35s ease; }
+    #turismo .tur-card:hover, #turismo .tur-card:focus-visible { transform: translateY(-6px); background: #202020; border-bottom-color: #f7b733; box-shadow: 0 22px 44px rgba(0, 0, 0, .45); outline: 0; }
+    #turismo .tur-card:focus-visible { box-shadow: 0 0 0 3px rgba(247, 183, 51, .6); }
+    #turismo .tur-ico { display: flex; align-items: center; justify-content: center; width: 62px; height: 62px; margin: 0 0 22px; border: 1px solid rgba(247, 183, 51, .7); border-radius: 50%; color: #f7b733; font-size: 24px; transition: background-color .35s ease, color .35s ease; }
+    #turismo .tur-card:hover .tur-ico, #turismo .tur-card:focus-visible .tur-ico { background: #f7b733; color: #111; }
+    #turismo .tur-card h3 { margin: 0 0 14px; color: #fff; font: 600 24px/1.2 var(--fuente-titulo); }
+    #turismo .tur-card h3::after { content: ""; display: block; width: 36px; height: 2px; margin-top: 14px; background: #f7b733; }
+    #turismo .tur-card p { margin: 0 0 26px; color: rgba(255, 255, 255, .68); font-size: 15px; line-height: 1.65; }
+    #turismo .tur-more { display: inline-flex; align-items: center; gap: 10px; margin-top: auto; color: #f7b733; font: 700 12px/1 var(--fuente); letter-spacing: .14em; text-transform: uppercase; }
+    #turismo .tur-more i { transition: transform .3s ease; }
+    #turismo .tur-card:hover .tur-more i, #turismo .tur-card:focus-visible .tur-more i { transform: translateX(6px); }
+
+    #turismo .tur-foot { margin-top: 52px; text-align: center; }
+    #turismo .tur-foot p { margin: 18px 0 0; color: rgba(255, 255, 255, .5); font-size: 13px; }
+
+    @media (max-width: 991.98px) {
+      #turismo .tur-title { font-size: 40px; }
+      #turismo .tur-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    }
+    @media (max-width: 575.98px) {
+      #turismo .tur-head { margin-bottom: 36px; }
+      #turismo .tur-eyebrow { letter-spacing: .24em; }
+      #turismo .tur-eyebrow::before, #turismo .tur-eyebrow::after { width: 24px; }
+      #turismo .tur-grid { grid-template-columns: 1fr; gap: 18px; }
+      #turismo .tur-card { padding: 28px 24px 26px; border-radius: 20px; }
+      #turismo .tur-foot { margin-top: 36px; }
+    }
+  </style>
+
   <section class="section" id="contacto">
     <div class="container">
         <div class="reveal reveal-up row justify-content-center text-center mb-5">
