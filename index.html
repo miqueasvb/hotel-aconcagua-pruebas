@@ -1057,11 +1057,6 @@
           <span class="tur-foto" style="background-image:url(images/turismo/museos.webp)"></span>
           <span class="tur-nombre">Museos Históricos<small>Ver más</small></span>
         </a>
-        <a class="tur-card reveal reveal-up" style="--d:0.15s" href="https://www.saenzpena.gob.ar/turismo/cine-municipal" target="_blank" rel="noopener">
-          <i class="fa fa-film tur-ico" aria-hidden="true"></i>
-          <span class="tur-foto" style="background-image:url(images/turismo/cine.webp)"></span>
-          <span class="tur-nombre">Cine Municipal<small>Ver más</small></span>
-        </a>
       </div>
 
       <p class="tur-link reveal reveal-up">Más información en <a href="https://www.saenzpena.gob.ar/turismo" target="_blank" rel="noopener">saenzpena.gob.ar/turismo</a></p>
@@ -1078,8 +1073,10 @@
     #turismo .tur-head .heading { margin: 0 0 10px; font-size: 42px; color: #111; }
     #turismo .tur-head p { margin: 0; max-width: 620px; font-size: 1rem; line-height: 1.7; color: #555; }
 
-    #turismo .tur-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1080px; margin: 0 auto; }
-    #turismo .tur-card { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: #2b2b2b; color: #fff; text-decoration: none; }
+    #turismo .tur-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; max-width: 1080px; margin: 0 auto; }
+    #turismo .tur-grid .tur-card { grid-column: span 2; }
+    #turismo .tur-grid .tur-card:nth-child(n+4) { grid-column: span 3; }
+    #turismo .tur-card { position: relative; display: block; height: 260px; overflow: hidden; border-radius: 12px; background: #2b2b2b; color: #fff; text-decoration: none; }
     #turismo .tur-ico { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 54px; color: rgba(255, 255, 255, .18); }
     #turismo .tur-foto { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .8s ease; }
     #turismo .tur-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(to top, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0)); pointer-events: none; }
@@ -1094,6 +1091,8 @@
 
     @media (max-width: 991.98px) {
       #turismo .tur-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      #turismo .tur-grid .tur-card, #turismo .tur-grid .tur-card:nth-child(n+4) { grid-column: span 1; height: 230px; }
+      #turismo .tur-grid .tur-card:last-child { grid-column: span 2; }
       #turismo .tur-head .heading { font-size: 36px; }
     }
     @media (max-width: 575.98px) {
@@ -1101,6 +1100,7 @@
       #turismo .tur-head-txt { padding-left: 0; border-left: 0; }
       #turismo .tur-logo img { height: 64px; }
       #turismo .tur-grid { grid-template-columns: 1fr; gap: 16px; }
+      #turismo .tur-grid .tur-card, #turismo .tur-grid .tur-card:last-child, #turismo .tur-grid .tur-card:nth-child(n+4) { grid-column: auto; height: 210px; }
       #turismo .tur-nombre { font-size: 20px; }
     }
   </style>
